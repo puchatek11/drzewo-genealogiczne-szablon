@@ -78,4 +78,5 @@ AI w chmurze widzi to, co mu dasz.
 ## Licencja
 
 Szablon jest na licencji MIT (plik `LICENSE`): możesz go używać, przerabiać i przekazywać dalej.
-Wyjątkiem jest `silnik/mapa.json`. Dane mapy: © OpenStreetMap (licencja ODbL) i OpenHistoricalMap. Zostaw ten podpis na mapie.
+Wyjątkami są mapa i czcionka. Dane mapy (`silnik/mapa.json`): © OpenStreetMap (licencja ODbL) i OpenHistoricalMap. Zostaw ten podpis na mapie.
+Czcionka Hanken Grotesk, wbudowana w stronę, jest na licencji SIL Open Font License 1.1 (plik `silnik/OFL.txt`).
