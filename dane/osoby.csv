@@ -1,0 +1,41 @@
+﻿ID;Imiona;Nazwisko rodowe;Nazwisko po mężu;Inne formy nazwiska;Herb;Płeć;Data ur.;Miejsce ur.;Data zgonu;Miejsce zgonu;Pochówek;Zawód;ID ojca;ID matki;Linia;Pokrewieństwo;Żyje;Status;Podstawa statusu;ID źródeł;Uwagi
+O-0001;Adam;Brzozowski;;;;M;18.06.1998;Lublin;;;;;O-0003;O-0004;Wspólna;osoba startowa;tak;Potwierdzone;wiedza własna;S-001;
+O-0002;Ewa;Brzozowska;;;;K;2001;Lublin;;;;;O-0003;O-0004;Wspólna;siostra;tak;Potwierdzone;wiedza własna;S-001;
+O-0003;Marek;Brzozowski;;;;M;02.10.1969;Lublin;;;;elektryk;O-0005;O-0006;Brzozowscy;ojciec;tak;Potwierdzone;wiedza własna;S-001;
+O-0004;Joanna;Sosnowska;Brzozowska;;;K;27.01.1972;Puławy;;;;nauczycielka;O-0007;O-0008;Sosnowscy;matka;tak;Potwierdzone;wiedza własna;S-001;
+O-0005;Henryk;Brzozowski;;;;M;11.04.1938;Stara Olszyna;30.08.2009;Lublin;Lublin, cmentarz;stolarz;O-0009;O-0010;Brzozowscy;dziadek;nie;Prawdopodobne;relacja rodziny;S-001;
+O-0006;Barbara;Lipińska;Brzozowska;;;K;1942;Nałęczów;;;;;O-0011;O-0012;Lipińscy;babcia;tak;Prawdopodobne;relacja rodziny;S-001;
+O-0007;Zbigniew;Sosnowski;;;;M;15.09.1940;Puławy;2015;Puławy;;kierowca;O-0013;O-0014;Sosnowscy;dziadek;nie;Prawdopodobne;relacja rodziny;S-001;
+O-0008;Krystyna;Jaworska;Sosnowska;;;K;1946;Zamość;08.12.2020;Puławy;;;O-0015;O-0016;Jaworscy;babcia;nie;Prawdopodobne;relacja rodziny;S-001;
+O-0009;Stanisław;Brzozowski;;;;M;09.03.1905;Stara Olszyna;1944;Stara Olszyna;Stara Olszyna, cmentarz;kowal;O-0017;O-0018;Brzozowscy;pradziadek;nie;Potwierdzone;skan aktu urodzenia;S-001, S-003;
+O-0010;Helena;Wrona;Brzozowska;;;K;1911;Kazimierz Dolny;19.02.1987;Lublin;;;O-0025;;Brzozowscy;prababcia;nie;Niepotwierdzone;;S-001, S-003;
+O-0011;Józef;Lipiński;;;;M;1908;Nałęczów;1979;Nałęczów;;ogrodnik;O-0019;O-0020;Lipińscy;pradziadek;nie;Niepotwierdzone;;S-001;
+O-0012;Maria;Kalina;Lipińska;;;K;25.03.1914;Nałęczów;2001;Nałęczów;;;;;Lipińscy;prababcia;nie;Niepotwierdzone;;S-001;
+O-0013;Władysław;Sosnowski;;;;M;1901;Puławy;1966;Puławy;;młynarz;O-0021;O-0022;Sosnowscy;pradziadek;nie;Niepotwierdzone;;S-002, S-003;
+O-0014;Zofia;Czajka;Sosnowska;;;K;1909;Kazimierz Dolny;1990;Puławy;;;;;Sosnowscy;prababcia;nie;Niepotwierdzone;;S-003;
+O-0015;Franciszek;Jaworski;;;;M;1912;Zamość;1983;Zamość;Zamość, cmentarz;;O-0023;O-0024;Jaworscy;pradziadek;nie;Potwierdzone;napis na nagrobku;S-001;
+O-0016;Genowefa;Szpak;Jaworska;;;K;1919;Zamość;2004;Zamość;Zamość, cmentarz;;;;Jaworscy;prababcia;nie;Potwierdzone;napis na nagrobku;S-001;
+O-0017;Antoni;Brzozowski;;;;M;1872;Stara Olszyna;14.05.1931;Stara Olszyna;;kowal;O-0026;O-0027;Brzozowscy;prapradziadek;nie;Potwierdzone;skany: ślub i nekrolog;S-002;Według rodziny grał na skrzypcach na weselach.
+O-0018;Rozalia;Głóg;Brzozowska;;;K;1878;Kazimierz Dolny;1952;Stara Olszyna;;;;;Brzozowscy;praprababcia;nie;Prawdopodobne;skan aktu ślubu;S-002;
+O-0019;Walenty;Lipiński;;;;M;ok. 1870;Nałęczów;1926;Nałęczów;;;;;Lipińscy;prapradziadek;nie;Niepotwierdzone;;S-003;
+O-0020;Agnieszka;Jarzębina;Lipińska;;;K;1880;;;;;;;;Lipińscy;praprababcia;nie;Niepotwierdzone;;S-003;
+O-0021;Tomasz;Sosnowski;;;;M;04.12.1868;Sandomierz;03.02.1939;Puławy;;młynarz;O-0028;;Sosnowscy;prapradziadek;nie;Sprzeczne;karta i akt zgonu podają różny wiek;S-002, S-003;
+O-0022;Wiktoria;Modrzew;Sosnowska;;;K;1875;Sandomierz;1942;Puławy;;;;;Sosnowscy;praprababcia;nie;Prawdopodobne;karta meldunkowa;S-002;
+O-0023;Michał;Jaworski;;;;M;1881;Tarnopol;1950;Zamość;;kolejarz;;;Jaworscy;prapradziadek;nie;Niepotwierdzone;;S-001;
+O-0024;;Olcha;Jaworska;;;K;;;;;;;;;Jaworscy;praprababcia;nie;Niepotwierdzone;;S-001;Znane jest tylko nazwisko, z relacji rodziny.
+O-0025;Piotr;Wrona;;;;M;1880;Kazimierz Dolny;po 1920;;;flisak;;;Brzozowscy;prapradziadek;nie;Niepotwierdzone;;S-003;
+O-0026;Jakub;Brzozowski;;Brzoza, Brzozoski;Brzoza (zmyślony);M;ok. 1840;Stara Olszyna;1899;Stara Olszyna;;kowal;O-0029;O-0030;Brzozowscy;3× pradziadek;nie;Prawdopodobne;skan aktu ślubu syna;S-002;
+O-0027;Marianna;Wiąz;Brzozowska;;;K;1848;Stara Olszyna;1911;Stara Olszyna;;;;;Brzozowscy;3× prababcia;nie;Prawdopodobne;skan aktu ślubu syna;S-002;
+O-0028;Kazimierz;Sosnowski;;;;M;1835;Sandomierz;1902;Sandomierz;;;;;Sosnowscy;3× pradziadek;nie;Niepotwierdzone;;S-002, S-003;
+O-0029;Wojciech;Brzozowski;;;;M;ok. 1805;Stara Olszyna;po 1863;Stara Olszyna;;;O-0031;;Brzozowscy;4× pradziadek;nie;Niepotwierdzone;;S-003;
+O-0030;Katarzyna;;Brzozowska;;;K;1812;;1870;Stara Olszyna;;;;;Brzozowscy;4× prababcia;nie;Niepotwierdzone;;S-003;
+O-0031;Mateusz;Brzozowski;;;;M;ok. 1775;;przed 1840;Stara Olszyna;;;;;Brzozowscy;5× pradziadek;nie;Niepotwierdzone;;S-003;Tylko z cudzego drzewa, wymaga sprawdzenia.
+O-0032;Irena;Brzozowska;Klon;;;K;1935;Stara Olszyna;2018;Wrocław;;;O-0009;O-0010;Brzozowscy;siostra dziadka;nie;Niepotwierdzone;;S-001;
+O-0033;Edward;Klon;;;;M;1931;Wrocław;1999;Wrocław;;;;;Brzozowscy;mąż siostry dziadka;nie;Niepotwierdzone;;S-001;
+O-0034;Paweł;Klon;;;;M;1960;Wrocław;;;;;O-0033;O-0032;Brzozowscy;kuzyn ojca;tak;Niepotwierdzone;;S-001;
+O-0035;Jan;Brzozowski;;;;M;1908;Stara Olszyna;1991;Chicago;;mechanik;O-0017;O-0018;Brzozowscy;brat pradziadka;nie;Niepotwierdzone;;S-001, S-003;
+O-0036;Ludwik;Brzozowski;;;;M;1901;Stara Olszyna;1901;Stara Olszyna;;;O-0017;O-0018;Brzozowscy;brat pradziadka;nie;Niepotwierdzone;;S-002;
+O-0037;Teresa;Lipińska;;;;K;1945;Nałęczów;;;;;O-0011;O-0012;Lipińscy;siostra babci;nieznane;Niepotwierdzone;;S-001;
+O-0038;Andrzej;Sosnowski;;;;M;1935;Puławy;1998;Puławy;;;O-0013;O-0014;Sosnowscy;brat dziadka;nie;Niepotwierdzone;;S-001;
+O-0039;Stefania;Sosnowska;;;;K;1904;Puławy;1977;Sandomierz;;;O-0021;O-0022;Sosnowscy;siostra pradziadka;nie;Niepotwierdzone;;S-002;
+O-0040;Roman;Jaworski;;;;M;1950;Zamość;2011;Zamość;;;O-0015;O-0016;Jaworscy;brat babci;nie;Niepotwierdzone;;S-001;

@@ -1,0 +1,22 @@
+﻿PRZYKŁAD. Dane zmyślone, zastąp je swoimi.
+
+[miejscowość, data]
+
+[imię i nazwisko]
+[adres do korespondencji, e-mail, telefon]
+
+Do: [nazwa archiwum państwowego]
+
+Proszę o odszukanie i przesłanie kopii cyfrowej aktu urodzenia:
+
+  imię i nazwisko:   Tomasz Sosnowski
+  data:              grudzień 1868 roku, w razie braku także lata 1869 i 1870
+  miejsce:           Sandomierz
+  ojciec:            Kazimierz Sosnowski, ur. około 1835 roku
+  matka:             nieznana
+
+Tomasz Sosnowski był moim prapradziadkiem. Kopia jest mi potrzebna do badań rodzinnych.
+
+Proszę o podanie kosztu przed wykonaniem kopii.
+
+[podpis]

@@ -1,0 +1,17 @@
+﻿# Ustawienia drzewa. Po zmianie uruchom: python buduj.py
+
+# Nagłówek strony
+tytul = Drzewo Brzozowskich (przykład)
+
+# Osoba, od której zaczyna się wachlarz przodków (ID z dane/osoby.csv)
+osoba_startowa = O-0001
+
+# Rody po przecinku, najwyżej 8. Kolejność daje kolory. Te same nazwy wpisuje się w kolumnie „Linia” w osoby.csv.
+# Osoby bez linii albo z linią „Wspólna” są szare.
+linie = Brzozowscy, Lipińscy, Sosnowscy, Jaworscy
+
+# Rodzinna wieś, dom albo majątek: zakładka w Archiwum ze zdjęciami z zdjecia/miejsce i wpisami z dane/kronika.csv
+miejsce_rodzinne = Stara Olszyna
+
+# tak = powstanie też Drzewo_bez_zyjacych.html, bez nazwisk i danych osób żyjących. Przejrzyj je, zanim komuś wyślesz.
+wersja_bez_zyjacych = nie

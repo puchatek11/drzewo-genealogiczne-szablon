@@ -1,0 +1,4 @@
+﻿ID;Waga;Rodzaj;ID osób;Co się nie zgadza;Dlaczego;Co zrobić;Status;Decyzja
+P-001;Wysoka;Sprzeczne daty urodzenia;O-0021;Karta meldunkowa podaje 4 grudnia 1868, a z aktu zgonu wychodzi rok 1869 lub 1870.;Wiek w aktach zgonu bywa podany na oko.;Odszukać akt urodzenia w Sandomierzu.;otwarte;
+P-002;Średnia;Brak dowodu pokrewieństwa;O-0031, O-0029;Mateusz jako ojciec Wojciecha występuje tylko w cudzym drzewie.;Autor drzewa nie podał źródła.;Znaleźć akt ślubu Wojciecha z 1834 roku.;otwarte;
+P-003;Niska;Pisownia nazwiska;O-0026;W aktach występuje Brzoza, Brzozoski i Brzozowski.;Ten sam zawód, wieś i żona, więc to jedna osoba.;;wyjaśnione;Piszemy Brzozowski, reszta w kolumnie „Inne formy nazwiska”.

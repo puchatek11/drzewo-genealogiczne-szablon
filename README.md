@@ -1,0 +1,68 @@
+# Drzewo genealogiczne w przeglądarce: szablon
+
+Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, drzewo, oś czasu, mapa z dawnymi granicami, archiwum skanów z odczytami, źródła przy każdym fakcie i lista braków. To jeden plik HTML, działa bez internetu i bez instalowania czegokolwiek.
+
+![Wachlarz przodków](podglad/wachlarz.jpg)
+
+![Skan aktu z zaznaczonym wpisem i odczytem](podglad/skan.jpg)
+
+Pobierz całość (na GitHubie: zielony przycisk **Code → Download ZIP**), rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich.
+Wszystkie osoby, dokumenty i zdjęcia są zmyślone. Pokazują, co strona potrafi, a potem zastępujesz je swoimi.
+
+## Jak zrobić z tego swoje drzewo
+
+1. Pobierz i rozpakuj cały folder.
+2. Jeśli masz drzewo w MyHeritage, wyeksportuj je (niżej). Jeśli nie, wystarczy to, co pamiętasz.
+3. Daj folder swojemu AI. Najwygodniej takiemu, które pracuje na plikach na Twoim komputerze, na przykład Claude Code. W zwykłym czacie wgraj cały ZIP.
+4. Wklej to polecenie:
+
+> Przeczytaj INSTRUKCJA_DLA_AI.md i zrób z tego szablonu moje drzewo genealogiczne. Zacznij od pytań do mnie. Niczego nie zmyślaj: czego nie wiemy, zostaw puste.
+
+Dalej rozmawiasz normalnie: „babcia Zofia urodziła się w 1931 w Lublinie”, „dodaj ten skan aktu”, „co się nie zgadza?”.
+
+## Eksport z MyHeritage
+
+1. Na stronie MyHeritage wejdź w **Drzewo → Zarządzaj drzewami → Eksport do GEDCOM** przy swoim drzewie.
+2. Zaznacz dołączenie zdjęć i rozpocznij eksport.
+3. Pobrany plik `.ged` (jeśli przyszedł w ZIP-ie, najpierw go rozpakuj) wrzuć do tego folderu i powiedz o nim swojemu AI. Ono przeniesie dane do tabel.
+
+W pliku `.ged` nie ma samych zdjęć, są tylko linki do nich. Ważne zdjęcia pobierz osobno i wrzuć do folderu `zdjecia`.
+Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
+
+## Co jest w folderze
+
+| Plik lub folder | Do czego służy |
+|---|---|
+| `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie |
+| `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
+| `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
+| `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodów |
+| `dane` | tabele: osoby, związki, dokumenty, miejsca, źródła i inne |
+| `skany`, `zdjecia` | oryginały; strona otwiera je po kliknięciu miniatury |
+| `wnioski` | pisma do archiwów i urzędów |
+| `buduj.py` | robi stronę z tabel |
+| `silnik` | wygląd strony i mapa z dawnymi granicami |
+| `podglad` | obrazki do tego pliku, można skasować |
+
+## Gdy chcesz zbudować stronę bez AI
+
+Potrzebny jest [Python](https://www.python.org/downloads/). Raz zainstaluj bibliotekę do zdjęć, a potem po każdej zmianie w tabelach uruchom drugie polecenie w tym folderze:
+
+```
+python -m pip install pillow
+python buduj.py
+```
+
+Na Macu wpisz `python3` zamiast `python`.
+
+## Prywatność
+
+`Drzewo.html` zawiera wszystkie dane, także osób żyjących. Nie wrzucaj go do internetu.
+Jeśli trzymasz swoje drzewo na GitHubie, ustaw repozytorium jako **prywatne**. Fork publicznego repozytorium jest zawsze publiczny, więc zamiast forka pobierz ZIP.
+Do wysłania rodzinie ustaw w `ustawienia.txt` `wersja_bez_zyjacych = tak`. Powstanie drugi plik, bez nazwisk i danych osób żyjących. Mimo to przejrzyj go przed wysłaniem.
+AI w chmurze widzi to, co mu dasz.
+
+## Licencja
+
+Szablon jest na licencji MIT (plik `LICENSE`): możesz go używać, przerabiać i przekazywać dalej.
+Wyjątkiem jest `silnik/mapa.json`. Dane mapy: © OpenStreetMap (licencja ODbL) i OpenHistoricalMap. Zostaw ten podpis na mapie.

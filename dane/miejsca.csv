@@ -1,0 +1,11 @@
+﻿Miejsce;Parafia;Powiat;Województwo;Kraj;Szerokość;Długość;Pewność;Uwaga
+Lublin;Lublin;Lublin;lubelskie;Polska;51,2465;22,5684;pewne;
+Puławy;Puławy;puławski;lubelskie;Polska;51,4164;21,9693;pewne;
+Nałęczów;Bochotnica;puławski;lubelskie;Polska;51,2858;22,2147;pewne;
+Kazimierz Dolny;Kazimierz Dolny;puławski;lubelskie;Polska;51,3219;21,9472;pewne;
+Zamość;Zamość;Zamość;lubelskie;Polska;50,7231;23,2520;pewne;
+Sandomierz;Sandomierz;sandomierski;świętokrzyskie;Polska;50,6828;21,7490;pewne;
+Wrocław;Wrocław;Wrocław;dolnośląskie;Polska;51,1079;17,0385;pewne;
+Tarnopol;;;;Ukraina;49,5535;25,5948;pewne;
+Chicago;;;;Stany Zjednoczone;41,8781;-87,6298;pewne;
+Stara Olszyna;Stara Olszyna;puławski;lubelskie;Polska;51,3600;22,1200;niepewne;wieś zmyślona na potrzeby przykładu
