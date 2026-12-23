@@ -1,10 +1,23 @@
 # Drzewo genealogiczne w przeglądarce: szablon
 
-Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, drzewo, oś czasu, mapa z dawnymi granicami, archiwum skanów z odczytami, źródła przy każdym fakcie i lista braków. To jeden plik HTML, działa bez internetu i bez instalowania czegokolwiek.
+Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, rzeka pokoleń, gwiazdozbiór 3D, oś czasu, mapa z dawnymi granicami, archiwum skanów z odczytami, źródła przy każdym fakcie i lista braków. To jeden plik HTML, działa bez internetu i bez instalowania czegokolwiek.
 
-![Wachlarz przodków](podglad/wachlarz.jpg)
+![Rzeka pokoleń: życie przodków na osi czasu](podglad/rzeka.jpg)
 
-![Skan aktu z zaznaczonym wpisem i odczytem](podglad/skan.jpg)
+| | |
+|---|---|
+| ![Wachlarz przodków](podglad/wachlarz.jpg) | ![Gwiazdozbiór wszystkich osób w 3D](podglad/gwiazdozbior.jpg) |
+| ![Mapa wędrówek rodziny z dawnymi granicami](podglad/mapa.jpg) | ![Skan aktu z zaznaczonym wpisem i odczytem](podglad/skan.jpg) |
+
+## Co potrafi strona
+
+- **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń (życie każdego przodka jako wstęga), gwiazdozbiór wszystkich osób w 3D i lista.
+- **Pokrewieństwo względem dowolnej osoby:** dla Ciebie to dziadek, a dla Twojego ojca teść. Strona wylicza to sama.
+- **Mapa z suwakiem lat:** wędrówki rodziny na tle zaborów, II RP i dzisiejszych granic.
+- **Archiwum:** skany z zaznaczonym wpisem i odczytem, a przy każdym fakcie jego źródło.
+- **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
+
+## Jak zacząć
 
 Pobierz całość (na GitHubie: zielony przycisk **Code → Download ZIP**), rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich.
 Wszystkie osoby, dokumenty i zdjęcia są zmyślone. Pokazują, co strona potrafi, a potem zastępujesz je swoimi.
@@ -36,7 +49,7 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 | `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie |
 | `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
 | `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
-| `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodów |
+| `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodzin |
 | `dane` | tabele: osoby, związki, dokumenty, miejsca, źródła i inne |
 | `skany`, `zdjecia` | oryginały; strona otwiera je po kliknięciu miniatury |
 | `wnioski` | pisma do archiwów i urzędów |
