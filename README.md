@@ -16,6 +16,7 @@ Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, 
 - **Mapa z suwakiem lat:** wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z podziałem na zabory i okupację. Trzy style: polityczny, fizyczny i sztabowy.
 - **Archiwum:** skany z zaznaczonym wpisem i odczytem, a przy każdym fakcie jego źródło.
 - **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
+- **Wnioski oddzielone od faktów:** gdy połączenie dwóch osób to Twój wniosek, a nie zapis w akcie, widać to na karcie.
 
 ## Jak zacząć
 
@@ -33,6 +34,23 @@ Wszystkie osoby, dokumenty i zdjęcia są zmyślone. Pokazują, co strona potraf
 
 Dalej rozmawiasz normalnie: „babcia Zofia urodziła się w 1931 w Lublinie”, „dodaj ten skan aktu”, „co się nie zgadza?”.
 
+## Jak pilnować, żeby drzewo było prawdziwe
+
+Najłatwiej pomylić się nie w samym akcie, tylko w połączeniu: akt jest prawdziwy, ale mówi o kimś innym o tym samym nazwisku. Dlatego instrukcja dla AI opiera się na Genealogical Proof Standard, pięciu warunkach, które musi spełnić dowiedziony wniosek.
+
+W folderze `.claude` jest też zespół agentów do Claude Code:
+
+- **krytyk** próbuje obalić pokrewieństwo, zamiast je potwierdzać,
+- **czytacz** odczytuje i tłumaczy skany,
+- **archiwa**, **prasa** i **wojenny** szukają, każdy w swoich źródłach,
+- **manager** rozdziela sprawy, sprawdza wyniki i pyta Cię o zgodę, zanim coś wpisze.
+
+Zacznij od samego krytyka:
+
+> Niech krytyk sprawdzi, czy mój pradziadek na pewno jest synem osób, które mam w drzewie.
+
+Cały zespół uruchamia polecenie `/manager`. Zużywa dużo limitu, więc zostaw go na większe szukanie. W innym AI poproś, żeby przeczytało plik roli, na przykład `.claude/agents/krytyk.md`, i tak pracowało.
+
 ## Eksport z MyHeritage
 
 1. Na stronie MyHeritage wejdź w **Drzewo → Zarządzaj drzewami → Eksport do GEDCOM** przy swoim drzewie.
@@ -49,6 +67,7 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 | `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie |
 | `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
 | `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
+| `.claude` | role agentów; na Macu ten folder jest ukryty |
 | `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodzin |
 | `dane` | tabele: osoby, związki, dokumenty, miejsca, źródła i inne |
 | `skany`, `zdjecia` | oryginały; strona otwiera je po kliknięciu miniatury |

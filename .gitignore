@@ -1,4 +1,5 @@
 __pycache__/
 # eksporty z serwisów i wersje robocze: prawdziwe dane
 *.ged
+poczekalnia/
 Drzewo_bez_zyjacych.html

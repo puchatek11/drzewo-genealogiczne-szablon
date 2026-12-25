@@ -16,6 +16,33 @@ Teraz w tabelach jest zmyślona rodzina Brzozowskich. Służy za wzór wypełnie
 7. **Przed większą zmianą skopiuj folder `dane`.**
 8. **Niczego nie wysyłaj i nie publikuj bez wyraźnej zgody.** W plikach są dane osób żyjących. Nie wypychaj ich do publicznego repozytorium.
 
+## Standard dowodu
+
+Naczelną zasadą jest **Genealogical Proof Standard**. Wniosek jest dowiedziony dopiero wtedy, gdy spełnia pięć warunków:
+
+| Warunek | Co to znaczy tutaj |
+|---|---|
+| 1. Wyczerpujące, rozsądne szukanie | sprawdzone są źródła, które mogą odpowiedzieć na pytanie, także te, które mogą wniosek obalić. `DZIENNIK.md` mówi też, czego nie sprawdzono |
+| 2. Pełne i dokładne źródła | archiwum, sygnatura, numer aktu, skan. Każdy fakt ma wiersz w `przypisy.csv` |
+| 3. Analiza i porównanie dowodów | ile wart jest dowód, czy zapisy są niezależne, czy wykluczono imienników |
+| 4. Rozwiązanie sprzeczności | różnica jest wyjaśniona na piśmie albo otwarta w `sprawy.csv` |
+| 5. Uzasadniony wniosek na piśmie | kolumna „Podstawa statusu”, a przy przypisie `tożsamość` argumenty za i przeciw |
+
+Gdy któregoś warunku brakuje, napisz którego, a wniosek zostaw jako hipotezę. Koniec limitu albo prób kończy sesję, nie szukanie.
+
+**Tożsamość.** Prawdziwe akty połączone z niewłaściwą osobą to częsty błąd w drzewach. Gdy żaden dokument nie mówi wprost, że dwa zapisy dotyczą tej samej osoby albo że ktoś jest czyimś rodzicem, i to my tak uznaliśmy, dodaj przypis z faktem `tożsamość` i oceną `wskazuje`. Wpisz argumenty za i przeciw. Strona pokaże wtedy na karcie „Miejsce w rodzinie to wniosek”.
+
+**Status osoby** mówi tylko, czy ta osoba istniała i czy stoi w dobrym miejscu drzewa. Nie znaczy, że wszystkie jej daty są pewne.
+
+- `Potwierdzone`: osoba bierze udział w obejrzanym zapisie z epoki (urodzenie, ślub, zgon, narodziny dziecka) albo jest w dwóch niezależnych zapisach, w tym jednym takim. Do tego zapis z epoki podaje pokrewieństwo wprost i nie ma przypisu `tożsamość`. Przy najbliższej rodzinie wystarcza wiedza własna właściciela.
+- `Prawdopodobne`: jest inny dowód, ale nie samo cudze drzewo.
+- `Niepotwierdzone`: tylko cudze drzewo, sama relacja o dalszych przodkach albo nic.
+- `Sprzeczne`: dowody wykluczają się co do osoby lub pokrewieństwa, a nie samej daty.
+
+Indeks i skan tego samego aktu to jeden dowód. Gdy zapisy się różnią, więcej waży ten bliższy wydarzeniu.
+
+**Hipoteza** to wiersz w `sprawy.csv`: pytanie, argumenty za i przeciw, a w „Co zrobić” dokument, który ją rozstrzygnie, z miejscem i rokiem. Bez takiego dokumentu zamyka ją tylko właściciel.
+
 ## Od czego zacząć
 
 1. Otwórz `Drzewo.html` albo przejrzyj tabele, żeby zobaczyć, jak są wypełnione.
@@ -56,7 +83,7 @@ Jeśli nie możesz uruchomić Pythona, oddaj właścicielowi gotowe pliki CSV i 
 | Linia | jedna z nazw z `ustawienia.txt` albo `Wspólna` |
 | Pokrewieństwo | wobec osoby startowej, np. `prababcia` |
 | Żyje | `tak`, `nie`, `prawdopodobnie tak`, `prawdopodobnie nie`, `nieznane`. Filtr prywatności ukrywa wszystkich oprócz `nie` i `prawdopodobnie nie` |
-| Status | `Potwierdzone` (jest dokument), `Prawdopodobne`, `Niepotwierdzone`, `Sprzeczne` |
+| Status | `Potwierdzone`, `Prawdopodobne`, `Niepotwierdzone`, `Sprzeczne`; kiedy który, mówi „Standard dowodu” |
 | Podstawa statusu | krótko, skąd status, np. `skan aktu urodzenia` |
 | ID źródeł | źródła ogólne osoby z `zrodla.csv` |
 | Uwagi | dowolny tekst |
@@ -83,7 +110,7 @@ Jeśli nie możesz uruchomić Pythona, oddaj właścicielowi gotowe pliki CSV i 
 ### przypisy.csv: który dowód mówi o którym fakcie
 
 - `ID`: osoba, a dla ślubu związek `Z-…`.
-- `Fakt`: `urodzenie`, `ślub`, `zgon`, `pochówek`, `rodzice`, `zawód`, `imię`, `nazwisko po mężu`. Inny fakt, np. `emigracja`, trafi na oś życia z datą z początku opisu (`1930: wyjechał…`) albo z dokumentu.
+- `Fakt`: `urodzenie`, `ślub`, `zgon`, `pochówek`, `rodzice`, `zawód`, `imię`, `nazwisko po mężu`, `tożsamość`. Inny fakt, np. `emigracja`, trafi na oś życia z datą z początku opisu (`1930: wyjechał…`) albo z dokumentu.
 - `Dowód`: `ZDJ-…`, `S-…` albo `AKT`, gdy znany jest tylko numer aktu i nie ma skanu.
 - `Numer aktu`: np. `akt 14`. Zapis z „akt” i numerem sprawia, że fakt bez skanu trafia do „Aktów do zdobycia”.
 - `Ocena`: `potwierdza` (widać to wprost), `wskazuje` (pośrednio albo bez skanu), `przeczy` (dowód podaje co innego niż drzewo).
@@ -174,19 +201,39 @@ Dla innych krajów znajdź najpierw archiwum narodowe i miejscowe towarzystwo ge
 
 ### Zasady szukania dla AI
 
+- **Nie szukaj pod tezę.** Pytaj „kto był ojcem Jakuba”, a nie „znajdź Wojciecha, ojca Jakuba”. Najpierw szukaj po tym, co pewne: osoba, miejsce, lata. Jeśli musisz wpisać domysł, zaznacz to w dzienniku.
+- Szukaj też tego, co przeczy, na przykład imienników w okolicy.
+- Samo nazwisko to nie dowód. Muszą się zgadzać co najmniej dwie inne rzeczy, inaczej to tylko trop.
 - Podawaj tylko to, co naprawdę widzisz na stronie lub skanie. Nie wymyślaj numerów aktów, sygnatur ani linków. Gdy strona się nie otwiera, powiedz to.
 - Zapisuj pełną sygnaturę: archiwum, zespół, jednostka, rok, numer aktu, numer skanu.
 - Znaleziony skan od razu zapisz w `skany` i wpisz do `dokumenty.csv`. Linki znikają.
-- Prowadź `DZIENNIK.md`: data, baza, czego i w jakich latach szukano, wynik. Brak wyniku też zapisuj, żeby nie szukać drugi raz. Brak w indeksie nie znaczy, że aktu nie ma.
+- Prowadź `DZIENNIK.md`, tabelę z kolumnami: data, baza, zakres (parafia, rodzaj księgi, lata), ID osób, zapytanie dokładnie tak, jak je wpisano, wynik (`znaleziono`, `częściowo`, `brak`, `nie sprawdzono`), dowód, uwagi. Jeden wiersz to jedno pytanie do jednej bazy. Zajrzyj do niego przed szukaniem i zapisuj też brak wyniku, żeby nie szukać drugi raz. Brak w indeksie nie znaczy, że aktu nie ma.
 - Logowanie, zakładanie kont, CAPTCHA i opłaty zostaw właścicielowi. Nie pobieraj stron masowo i przestrzegaj regulaminów.
 - Do serwisów nie wpisuj danych osób żyjących.
 
 Jeśli umiesz korzystać ze skilli (Claude Code), dokładniejsze wskazówki ma [genealogy-research](https://github.com/sliday/genealogy-research). To cudzy projekt: zapytaj właściciela przed instalacją.
 
+## Zespół agentów
+
+W folderze `.claude` są gotowe role. W Claude Code działają od razu, w innym AI przeczytaj plik roli i postępuj według niego.
+
+| Rola | Co robi |
+|---|---|
+| `krytyk` | próbuje obalić pokrewieństwo: czy te zapisy naprawdę mówią o tej samej osobie |
+| `czytacz` | odczytuje i tłumaczy skany, robi też drugi, niezależny odczyt |
+| `archiwa` | szuka aktów w indeksach i katalogach |
+| `prasa` | szuka w dawnych gazetach i książkach |
+| `wojenny` | szuka losów z lat 1914–1945 |
+| `manager` (umiejętność, `/manager`) | rozdziela sprawy, sprawdza wyniki i jako jedyny zmienia tabele |
+
+- Agenci niczego nie wpisują do tabel. Znaleziska zostawiają w folderze `poczekalnia`, a wpisy powstają po zgodzie właściciela.
+- Cały zespół zużywa dużo limitu. Zapytaj właściciela, zanim go uruchomisz. Do jednej sprawy zwykle wystarczy zwykła rozmowa i `krytyk` na koniec.
+
 ## Typowe zadania
 
 - **Rozmowa z rodziną**: nowe źródło w `zrodla`, potem osoby i związki, a fakty w `przypisy` z oceną `wskazuje`.
 - **Nowy skan**: skopiuj plik do `skany` z nową nazwą, dodaj wiersz w `dokumenty`, odczytaj treść, dodaj przypisy do każdego faktu z dokumentu, na końcu popraw osoby i ich statusy. Pokaż właścicielowi odczyt, zwłaszcza niepewne miejsca.
+- **Nowy przodek w linii prostej**: zanim go wpiszesz, daj połączenie `krytykowi` albo sam spróbuj je obalić. Podaj mu tylko ID dziecka i rodziców oraz dowody, bez swojego uzasadnienia.
 - **Co dalej szukać**: zakładka Braki pokazuje przodków bez dokumentu. Zacznij od aktów, których numer już znasz.
 
 ## Zmiany wyglądu
