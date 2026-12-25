@@ -284,7 +284,7 @@ const trybK=()=>S.mode=='s'&&S.v!='fan'?store('drzewo-kolor')||'g':S.mode;
 const naGal=()=>trybK()!='l'&&S.c!=ROOT&&['fan','tree','rze','lst'].includes(S.v);
 const col=p=>(naGal()?KG[galezie(S.c).k.get(p.id)]:COL[p.l])||'var(--wsp)',nak=p=>col(p).replace(')','-n)');
 // pokolenia przodków (z ochroną przed pętlami w danych)
-const gen=new Map([[ROOT,0]]);{let q=[ROOT];while(q.length){const n=[];for(const i of q)for(const k of P.get(i).par)if(!gen.has(k)){gen.set(k,gen.get(i)+1);n.push(k)}q=n}}
+const pokol=od=>{const g=new Map([[od,0]]);let q=[od];while(q.length){const n=[];for(const i of q)for(const k of P.get(i).par)if(!g.has(k)){g.set(k,g.get(i)+1);n.push(k)}q=n}return g},gen=pokol(ROOT);
 // S.c = osoba w centrum: wspólna dla wszystkich widoków i zapamiętana; S.id = osoba na karcie; S.rod = chwilowy podgląd całej rodziny w widoku Klasyczne
 const CEN=P.has(store('drzewo-centrum'))?store('drzewo-centrum'):ROOT;
 const S={v:'home',rg:5,ry:1914,id:CEN,c:CEN,rod:null,rings:5,mode:store('drzewo-kolor')=='l'?'l':'g',ak:'dok',al:'all',aq:'',up:3,down:2,tl:LN[0]||'all',kl:'all',ow:'all',os:'w',pl:null,zt:'skany',mb:'auto',ml:'all',my:null,mw:true,jo:null,mp:null,gf:'all',gl:'all',wf:'all'};
@@ -331,7 +331,7 @@ const OST=()=>{try{return(JSON.parse(store('drzewo-ostatnie'))||[]).filter(i=>P.
 const wybor=()=>`<div class="cen"><label for="cq">W centrum</label><div class="cf"><input id="cq" type="search" value="${esc(P.get(S.c).n)}" placeholder="Wpisz imię i nazwisko" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ch"><div class="hts" id="ch"></div></div>${S.c!=ROOT?`<button data-c="${ROOT}">Wróć do: ${esc(P.get(ROOT).n)}</button>`:''}</div>`;
 const centrum=i=>{store('drzewo-ostatnie',JSON.stringify([i,S.c,...OST()].filter((x,k,a)=>a.indexOf(x)==k).slice(0,7)));S.c=S.id=i;S.rod=null};
 // po zmianie centrum karta zostaje otwarta albo zamknięta, tak jak była
-const ustaw=i=>{centrum(i);draw(['home','sta','time','place'].includes(S.v));side();zapisz()};
+const ustaw=i=>{centrum(i);draw(['home','sta','time','place','gap'].includes(S.v));side();zapisz()};
 const brakP=c=>c.par.length?'':`<p class="pust">Nie znamy jeszcze rodziców tej osoby${c.uk?' (wpisani w drzewie są wątpliwi i ukryci)':''}. ${c.ch.length||c.sps.length?'<button data-v="tree">Zobacz jej rodzinę w widoku Klasyczne</button>':''}</p>`;
 // margines nad rysunkiem, żeby pasek z ustawieniami go nie zasłaniał; T = wysokość rysunku w jego jednostkach
 const podP=T=>{const b=$('.bar').offsetHeight+4,q=$('svg.pz').clientHeight||800;return T*b/Math.max(b*1.8,q-b)};
@@ -502,7 +502,7 @@ function krew(o){const{a,b,x}=o,k=ple(x),os=[o.z,...o.o];if(!b)return przod(a,k)
  const st=Math.min(a,b)-1,kuz=k=>{const s=st>1?` ${st}. stopnia`:'';return k?['kuzynka'+s,'kuzynki'+s]:['kuzyn'+s,'kuzyna'+s]};
  if(a==b){const n=kuz(k);if(a==2){const r=ple(os[1]),t=ple(os[3]),pr=!r&&!t?'stryjeczn':r&&!t?'wujeczn':'cioteczn';n[0]+=k?` (siostra ${pr}a)`:` (brat ${pr}y)`}return n}
  return a>b?zl(kuz(k),przod(a-b,ple(os[a-b]))):zl(potom(b-a,k),kuz(ple(os[2*a])))}
-function rel(id,od=S.c){if(id==od)return id==ROOT?'Ty':'osoba w centrum';const o=P.has(id)&&P.has(od)&&odcinki(od,id);if(!o)return od==ROOT?P.get(id)?.k||'':'';
+function rel(id,od=S.c){if(id==od)return'osoba w centrum';const o=P.has(id)&&P.has(od)&&odcinki(od,id);if(!o)return od==ROOT?P.get(id)?.k||'':'';
  const T=[];for(let i=0;i<o.length;i++){const c=o[i],n=o[i+1],k=n&&ple(n.x),kr=(a,b,x)=>x&&!x.m&&x.a==a&&x.b==b;
   if(c.m&&n){const w=kr(1,0,n)?k?['teściowa','teściowej']:['teść','teścia']:kr(1,1,n)?k?['szwagierka','szwagierki']:['szwagier','szwagra']:kr(0,1,n)?k?['pasierbica','pasierbicy']:['pasierb','pasierba']:null;if(w&&!part(c.z,c.x)){T.push(w);i++;continue}}
   if(!c.m&&n?.m&&!part(n.z,n.x)){const y=ple(c.x),w=kr(0,1,c)?k?['synowa','synowej']:['zięć','zięcia']:kr(1,1,c)?k?['bratowa','bratowej']:['szwagier','szwagra']:kr(1,0,c)?k?['macocha','macochy']:['ojczym','ojczyma']:kr(2,1,c)&&k?ple(c.o[0])?['wujenka','wujenki']:['stryjenka','stryjenki']:null;if(w&&y!=k){T.push(w);i++;continue}}
@@ -592,7 +592,7 @@ function roz(){const R=D.rozbudowa,a=R.start,b=R.teraz,nw=R.nowe.map(i=>P.get(i)
  <table class="por"><thead><tr><th></th><th>MyHeritage</th><th>Dziś</th><th>Różnica</th></tr></thead><tbody>${por.map(([n,x,y])=>`<tr><th scope="row">${n}</th><td>${x}</td><td><b>${y}</b></td><td>${y>x?'+':''}${y-x}</td></tr>`).join('')}</tbody></table>
  <h3>Skąd są skany i zdjęcia</h3><div class="ska">${sk.filter(x=>x[1]).map(([n,x,c])=>`<i style="flex:${x};background:${c}"></i>`).join('')}</div><p class="skl">${sk.filter(x=>x[1]).map(([n,x,c])=>`<span><i style="background:${c}"></i><b>${x}</b> ${n}</span>`).join('')}</p>
  <p><small>Razem ${su} w arkuszu. Do tego ${ile(D.przypisy.length,'przypis łączący fakt z dowodem','przypisy łączące fakt z dowodem','przypisów łączących fakt z dowodem')}, ${ile(R.szukano,'zapisane poszukiwanie','zapisane poszukiwania','zapisanych poszukiwań')} i ${ile(R.zmiany,'zmiana','zmiany','zmian')} w rejestrze, także porządkowych, np. pisownia miejsc.</small></p>
- ${nw.length?`<h3 id="nwlis">${ile(nz.length,'nowa osoba','nowe osoby','nowych osób')}${NW.on?', '+nwOpis():''}</h3>${NW.on?`<p><small>Od początku prac: ${nw.length}. Okres zmienisz w Ustawieniach.</small></p>`:a.os+R.nowe.length>b.os?`<p><small>Różnica w tabeli jest mniejsza, bo z drzewa usunięto ${ile(a.os+R.nowe.length-b.os,'wpis','wpisy','wpisów')} z MyHeritage.</small></p>`:''}<div class="nwo">${gr.map(([l,ps])=>`<section style="--c:${COL[l]}"><h4>${esc(l)} <small>${ps.length}</small></h4><ul>${ps.map(p=>`<li>${link(p.id)} <small>${esc([p.by||p.dy?yrs(p):'',rel(p.id,ROOT)].filter(Boolean).join(', '))}${p.dd?`<br>dopisano ${p.dd}`:''}</small></li>`).join('')}</ul></section>`).join('')}</div>`:''}
+ ${nw.length?`<h3 id="nwlis">${ile(nz.length,'nowa osoba','nowe osoby','nowych osób')}${NW.on?', '+nwOpis():''}</h3>${NW.on?`<p><small>Od początku prac: ${nw.length}. Okres zmienisz w Ustawieniach.</small></p>`:a.os+R.nowe.length>b.os?`<p><small>Różnica w tabeli jest mniejsza, bo z drzewa usunięto ${ile(a.os+R.nowe.length-b.os,'wpis','wpisy','wpisów')} z MyHeritage.</small></p>`:''}${S.c==ROOT?'':`<p><small>Pokrewieństwo ${esc(wzgl())}.</small></p>`}<div class="nwo">${gr.map(([l,ps])=>`<section style="--c:${COL[l]}"><h4>${esc(l)} <small>${ps.length}</small></h4><ul>${ps.map(p=>`<li>${link(p.id)} <small>${esc([p.by||p.dy?yrs(p):'',rel(p.id)].filter(Boolean).join(', '))}${p.dd?`<br>dopisano ${p.dd}`:''}</small></li>`).join('')}</ul></section>`).join('')}</div>`:''}
  ${fk.size?`<h3>Uzupełnione i poprawione fakty</h3><p><small>${ile([...fk.values()].flat().length,'fakt','fakty','faktów')} u ${ile(fk.size,'osoby','osób','osób')}, które były już w drzewie.</small></p><table class="lst fkt"><thead><tr><th>Osoba</th><th>Fakt</th><th>Było</th><th>Jest</th><th>Podstawa</th></tr></thead><tbody>${[...fk].sort((x,y)=>y[1].length-x[1].length).map(([i,l])=>l.map((f,j)=>`<tr>${j?'':`<td rowspan="${l.length}" style="--c:${col(P.get(i))}">${link(i)}</td>`}<td>${esc(PO[f[1]]||f[1])}</td><td class="mut">${w(f[2])||'brak'}</td><td>${w(f[3])||'usunięto'}</td><td><small>${esc(f[4])}</small></td></tr>`).join('')).join('')}</tbody></table>`:''}`}
 
 function nie(){const l=(t,o,a)=>a.length?`<h2>${t}</h2><p class="odw">${o}</p><ul class="nie">${a.map(x=>`<li>${tekst(x)}</li>`).join('')}</ul>`:'';
@@ -856,25 +856,26 @@ const maNr=e=>!DK.has(e.d)&&(e.d=='AKT'||/akt \d/.test(e.sy)),skan=e=>e.o=='potw
 const znana=i=>P.has(i)&&P.get(i).n[0]!='(';
 // fakt: wartość z drzewa i przypisy → stan; „x” tylko wtedy, gdy nie ma ani wartości, ani dowodu
 const stan=(v,ev)=>{const t=ev.filter(e=>e.o!='przeczy');return t.some(skan)?'s':t.some(maNr)?'n':t.length?'w':v?'b':'x'};
-function fakty(p){const g=gen.get(p.id),kid=p.ch.find(i=>gen.get(i)==g-1),o=kid&&P.get(kid).par.find(i=>i!=p.id),z=D.zwiazki.find(z=>(z.h==p.id&&z.w==o)||(z.w==p.id&&z.h==o)),zyje=!/nie$/.test(p.a||'')&&!(p.d||p.dy||p.dp||p.g||evs(p.id,'zgon').length||evs(p.id,'pochówek').length),c=(f,v,ev)=>({f,v,ev,s:stan(v,ev),id:p.id});
+function fakty(p,G){const g=G.get(p.id),kid=p.ch.find(i=>G.get(i)==g-1),o=kid&&P.get(kid).par.find(i=>i!=p.id),z=D.zwiazki.find(z=>(z.h==p.id&&z.w==o)||(z.w==p.id&&z.h==o)),zyje=!/nie$/.test(p.a||'')&&!(p.d||p.dy||p.dp||p.g||evs(p.id,'zgon').length||evs(p.id,'pochówek').length),c=(f,v,ev)=>({f,v,ev,s:stan(v,ev),id:p.id});
  const R=[znana(p.f),znana(p.mo)],L=[c('urodzenie',p.b||p.by||p.bp,evs(p.id,'urodzenie')),
   c('ślub',z&&(z.d||z.p),[...(z?evs(z.id,'ślub'):[]),...evs(p.id,'ślub')]),c('zgon',p.d||p.dy||p.dp,evs(p.id,'zgon')),c('pochówek',p.g,evs(p.id,'pochówek')),
   c('rodzice',R[0]&&R[1]?'oboje znani':R[0]?'brak matki':R[1]?'brak ojca':'',evs(p.id,'rodzice'))];
  L[1].z=z?.id;if(zyje){L[2].s=L[3].s='z';L[2].v=L[3].v=/tak$/.test(p.a)?'żyje':'nie wiadomo, czy żyje'}return L}
-function gap(){const A=[...gen].filter(([i,g])=>g&&znana(i)&&!P.get(i).x).sort((a,b)=>a[1]-b[1]||(gen.idx??=new Map([...gen.keys()].map((k,n)=>[k,n]))).get(a[0])-gen.idx.get(b[0])).map(([i,g])=>({p:P.get(i),g,c:fakty(P.get(i))}));
+// przodkowie osoby w centrum; Map trzyma kolejność pokoleń
+function gap(){const PK=pokol(S.c),A=[...PK].filter(([i,g])=>g&&znana(i)&&!P.get(i).x).map(([i,g])=>({p:P.get(i),g,c:fakty(P.get(i),PK)}));
  const W=A.filter(a=>S.gl=='all'||wR(a.p,S.gl)),n={s:0,n:0,w:0,b:0,x:0};let all=0;W.forEach(a=>a.c.forEach(c=>{if(c.s!='z'){n[c.s]++;all++}}));
  const kom=c=>{if(c.s=='z')return'<span class="bc s-z"><span></span><span class="mut">'+c.v+'</span></span>';const d=c.ev.find(skan),nr=c.ev.find(e=>e.o!='przeczy'&&maNr(e)),pz=c.ev.some(e=>e.o=='przeczy');
   const op=c.s=='s'?'otwórz skan':c.s=='n'?nr.sy+', brak skanu':c.s=='w'?'tylko poszlaka':c.s=='b'?'bez dowodu':'nic nie wiadomo';
   return`<button class="bc s-${c.s}${S.gf!='all'&&S.gf!=c.s?' off':''}" ${c.s=='s'?`data-d="${d.d}"`:`data-p="${c.id}"`}><i class="zn"></i><span>${esc(c.v||(c.s=='x'?'—':'zob. przypis'))}<small>${esc(op)}</small>${pz?'<small class="g-przeczy"><span class="gt">są sprzeczne dane</span></small>':''}</span></button>`};
  let tb='',last=0,ile=0;for(const a of W){if(S.gf!='all'&&!a.c.some(c=>c.s==S.gf))continue;ile++;if(a.g!=last){last=a.g;tb+=`<tr class="pk"><th colspan="6">${POK[a.g]||a.g+'. pokolenie wstecz'}</th></tr>`}
-  tb+=`<tr><th scope="row">${link(a.p.id)}<br><small>${esc(a.g<5&&a.p.k||yrs(a.p))}</small></th>${a.c.map(c=>`<td>${kom(c)}</td>`).join('')}</tr>`}
+  tb+=`<tr><th scope="row">${link(a.p.id)}<br><small>${esc(a.g<5&&rel(a.p.id)||yrs(a.p))}</small></th>${a.c.map(c=>`<td>${kom(c)}</td>`).join('')}</tr>`}
  // akty ze znanym numerem, których skanu nie ma: najpierw przodkowie, potem reszta drzewa
  const lin=new Set(A.flatMap(a=>a.c.flatMap(c=>[c.id,c.z]))),wid=new Set(),akty=D.przypisy.filter(e=>{const k=e.k+e.f+e.sy;if(e.o=='przeczy'||!maNr(e)||wid.has(k)||evs(e.k,e.f).some(skan))return 0;wid.add(k);return 1}).sort((a,b)=>a.sy.localeCompare(b.sy,'pl',{numeric:true}));
  const grup=l=>[...l.reduce((m,e)=>{const k=e.d+e.sy;m.has(k)?m.get(k).push(e):m.set(k,[e]);return m},new Map()).values()];
  const az=l=>`<ul class="az">${l.map(g=>`<li><span>${[...new Set(g.flatMap(e=>ZW.has(e.k)?[ZW.get(e.k).h,ZW.get(e.k).w]:[e.k]))].map(link).filter(Boolean).join(', ')}</span><span>${esc(up([...new Set(g.map(e=>e.f))].join(', ')))}</span><span><b>${esc(g[0].sy)}</b>${g[0].d=='AKT'?'':`<br><small>${esc((D.zrodla[g[0].d]||[g[0].d])[0])}</small>`}</span></li>`).join('')}</ul>`,G=grup(akty),a1=G.filter(g=>g.some(e=>lin.has(e.k))),a2=G.filter(g=>!a1.includes(g));
- $('#view').innerHTML=`<h2>Czego brakuje</h2><p class="mut" style="margin:6px 0 0">Przodkowie w linii prostej: dokument jest dla ${n.s} z ${all} faktów (${Math.round(n.s/all*100)||0}%). Kliknij pole z dokumentem, żeby otworzyć skan, a inne, żeby zobaczyć kartę osoby.</p>
+ $('#view').innerHTML=`<h2>Czego brakuje</h2><div style="margin-top:14px">${wybor()}</div><p class="mut" style="margin:6px 0 0">Przodkowie w linii prostej: dokument jest dla ${n.s} z ${all} faktów (${Math.round(n.s/all*100)||0}%). Kliknij pole z dokumentem, żeby otworzyć skan, a inne, żeby zobaczyć kartę osoby.</p>
  <div class="bf"><button data-bf="all" aria-pressed="${S.gf=='all'}">Wszystko</button>${Object.keys(BS).map(k=>`<button class="s-${k}" data-bf="${k}" aria-pressed="${S.gf==k}"><i class="zn"></i>${BS[k]} <b>${n[k]}</b></button>`).join('')}<label>Rodzina <select id="gl">${opt([['all','wszystkie'],...LN.map(l=>[l,l])],S.gl)}</select></label></div>
- ${ile?`<table class="bt"><thead><tr><th>Osoba</th><th>Urodzenie</th><th>Ślub</th><th>Zgon</th><th>Pochówek</th><th>Rodzice</th></tr></thead><tbody>${tb}</tbody></table>`:'<p class="none">W tej rodzinie nie ma takich faktów.</p>'}
+ ${ile?`<table class="bt"><thead><tr><th>Osoba</th><th>Urodzenie</th><th>Ślub</th><th>Zgon</th><th>Pochówek</th><th>Rodzice</th></tr></thead><tbody>${tb}</tbody></table>`:`<p class="none">${A.length?'W tej rodzinie nie ma takich faktów.':'Nie znamy jeszcze żadnego przodka tej osoby.'}</p>`}
  <h3>Akty do zdobycia: numer już znamy</h3><p class="mut" style="margin:0">Wystarczy odszukać skan albo zamówić kopię w archiwum lub USC.</p>${a1.length?az(a1):'<p>Dla przodków w linii prostej nie ma takich aktów.</p>'}
  ${a2.length?`<details style="margin-top:18px"><summary>Dalsza rodzina (${a2.length})</summary>${az(a2)}</details>`:''}`;
  $('#gl').onchange=e=>{S.gl=e.target.value;draw()}}
@@ -1091,9 +1092,9 @@ document.addEventListener('dblclick',e=>{const t=e.target.closest('svg [data-p]'
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('img[tabindex]'))e.target.click()});
 const flat=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 $('#view').addEventListener('change',e=>{if(e.target.id!='mode')return;S.mode=e.target.value;if(S.mode!='s')store('drzewo-kolor',S.mode);draw(true);side()});
-// pole „W centrum”: ostatnio wybrane po wejściu, podpowiedzi z latami i pokrewieństwem do osoby startowej
-{const V=$('#view');let cicho=0;const wiersz=e=>`<button data-wc="${e.id}" tabindex="-1">${esc(e.n)}${e.id==S.c?' <small>(teraz w centrum)</small>':''}<br><small>${[yrs(e)+(e.m?', po mężu '+esc(e.m):''),esc(rel(e.id,ROOT))].filter(Boolean).join(' · ')}</small></button>`,
- poka=t=>{const h=$('#ch');h.innerHTML=t;$('#cq').setAttribute('aria-expanded',!!t)},
+// pole „W centrum”: ostatnio wybrane po wejściu, podpowiedzi z latami i pokrewieństwem do osoby w centrum
+{const V=$('#view');let cicho=0;const wiersz=e=>`<button data-wc="${e.id}" tabindex="-1">${esc(e.n)}${e.id==S.c?' <small>(teraz w centrum)</small>':''}<br><small>${[yrs(e)+(e.m?', po mężu '+esc(e.m):''),e.id==S.c?'':esc(rel(e.id))].filter(Boolean).join(' · ')}</small></button>`,
+ poka=t=>{const h=$('#ch');h.innerHTML=t&&S.c!=ROOT?`<h4>Pokrewieństwo ${esc(wzgl())}</h4>${t}`:t;$('#cq').setAttribute('aria-expanded',!!t)},
  ost=()=>{const l=[...new Set([...OST(),ROOT])].filter(i=>i!=S.c).slice(0,6);poka(l.length?'<h4>Ostatnio wybrane</h4>'+l.map(i=>wiersz(P.get(i))).join(''):'')},
  zam=()=>{if($('#ch')){poka('');$('#cq').value=P.get(S.c).n}},wez=i=>{ustaw(i);cicho=1;$('#cq')?.focus({preventScroll:true});cicho=0};
  V.addEventListener('focusin',e=>{if(e.target.id=='cq'&&!cicho&&!$('#ch').innerHTML){e.target.select();ost()}});
