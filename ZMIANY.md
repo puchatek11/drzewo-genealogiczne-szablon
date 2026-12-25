@@ -2,6 +2,12 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.2 (25.12.2026)
+
+- Przykładowa rodzina ma 140 osób zamiast 40 i mieszka w całej Polsce, więc lepiej widać, co strona potrafi.
+- Nowa animacja mapy z całym krajem, nowe zrzuty ekranu.
+- Wachlarz: przy nieznanym imieniu lub nazwisku jest znak „?”, a nie ucięty napis.
+
 ## 1.1 (25.12.2026)
 
 - **Szybsza strona przy dużej liczbie skanów.** Miniatury leżą teraz w folderze `miniatury`, a nie w środku `Drzewo.html`. Strona wczytuje tylko te, które właśnie pokazuje.

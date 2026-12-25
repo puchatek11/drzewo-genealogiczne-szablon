@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.1-a8ccf0" alt="wersja 1.1">
+  <img src="https://img.shields.io/badge/wersja-1.2-a8ccf0" alt="wersja 1.2">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
   <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
   <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
@@ -19,7 +19,7 @@
 Twoja rodzina na jednej stronie: drzewo, mapa wędrówek, oś czasu i skany aktów, a przy każdym fakcie jego źródło.
 Opowiadasz swojemu AI, co wiesz, ono wypełnia tabele, a strona buduje się z nich sama. Wszystko zostaje na Twoim komputerze, a gotową stronę otwierasz bez internetu i bez instalowania czegokolwiek.
 
-**Wypróbuj w minutę:** pobierz ZIP, rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich. Osoby, dokumenty i zdjęcia są zmyślone, potem zastąpisz je swoimi.
+**Wypróbuj w minutę:** pobierz ZIP, rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich: 140 osób, 8 pokoleń, 25 miejscowości. Osoby, dokumenty i zdjęcia są zmyślone, potem zastąpisz je swoimi.
 
 ## Zobacz, jak to wygląda
 
@@ -48,6 +48,8 @@ Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
 | ![Wszystkie osoby jako gwiazdy, im niżej, tym dawniej urodzone](podglad/gwiazdozbior.jpg) | ![Klasyczne drzewo z portretami](podglad/klasyczne.jpg) |
 | **Kronika rodziny** | **Karta osoby** |
 | ![Dokumenty ułożone rok po roku](podglad/kronika.jpg) | ![Rodzina, oś życia i źródła jednej osoby](podglad/osoba.jpg) |
+| **Archiwum** | **Statystyki** |
+| ![Skany i zdjęcia ułożone według epok](podglad/archiwum.jpg) | ![Ile osób z każdej rodziny żyło w danym roku](podglad/statystyki.jpg) |
 
 ## Co potrafi strona
 

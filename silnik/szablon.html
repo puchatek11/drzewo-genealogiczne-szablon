@@ -42,6 +42,7 @@ aside{width:370px;overflow:auto;background:var(--pan);padding:20px;border-left:1
 aside[hidden]{display:none}
 svg.pz{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
 svg [data-p]{cursor:pointer}
+#exp{border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);padding:24px;width:min(820px,94vw)}#exp::backdrop{background:#0007}#exp>div{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;margin:18px 0}.exo label{display:grid;gap:4px;margin:0 0 12px;font-size:14px;color:var(--mut)}.exo :is(input[type=text],select){width:100%;font-size:16px}.exo .exc{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px}.exo .exc input{width:20px;height:20px;min-height:0}#exz{margin:0}#exi{display:block;max-width:100%;max-height:58vh;margin:auto;border:1px solid var(--rule)}
 .bar{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 32px);align-items:center}
 .bar label{font-size:14px;display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:6px}
 .zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}.zoom button{width:44px;height:44px;padding:0;font-size:20px}
@@ -214,6 +215,7 @@ header{position:relative;z-index:20;background:var(--pan);padding-block:8px}
 <nav id="sub" aria-label="Sposób przedstawienia" hidden></nav>
 <main><section id="view"></section><aside id="side" aria-label="Karta osoby"></aside></main>
 <dialog id="set"><h2>Ustawienia</h2><label><input type="checkbox" id="jas"><span>Jasne tło</span></label><div id="zyj"><label><input type="checkbox" id="hide"><span>Ukryj dane osób żyjących</span></label><p class="mut" style="margin:0">Zamiast nazwisk, dat i zdjęć zobaczysz „Osoba żyjąca”. Filtr działa na ekranie; w samym pliku dane zostają.</p><p id="hn" class="mut"></p></div><div id="nwu" hidden><label><input type="checkbox" id="nwo"><span>Oznacz nowe osoby</span></label><p class="mut" style="margin:0">Ramka wokół osób dopisanych do drzewa w wybranym okresie.</p><div id="nwf" hidden><div class="nwf"><label>Okres <select id="nwp"></select></label></div><div class="nwf" id="nwz"><label>Od <input type="date" id="nwa"></label><label>do <input type="date" id="nwb"></label></div><p id="nwn"></p></div></div><div id="wo" hidden><label><input type="checkbox" id="wt" data-wt><span>Pokaż też wątpliwe powiązania</span></label><p class="mut" id="wn" style="margin:0 0 18px"></p></div><button id="sx">Gotowe</button></dialog>
+<dialog id="exp"><h2>Zapisz obraz</h2><div><div class="exo"><label>Tytuł <input type="text" id="ext" placeholder="bez tytułu"></label><label>Format <select id="exf"><option value="a4">A4</option><option value="a3" selected>A3</option><option value="a2">A2</option><option value="kw">Kwadrat</option></select></label><label>Układ <select id="exo"><option value="v">Pionowy</option><option value="h">Poziomy</option></select></label><label>Ramka <select id="exr"><option value="0">Bez ramki</option><option value="1">Pojedyncza</option><option value="2" selected>Podwójna</option></select></label><label>Tło <select id="exb"><option value="1">Jasne</option><option value="0">Ciemne</option></select></label><label class="exc"><input type="checkbox" id="exl" checked> Legenda</label><p id="exz" class="mut">Obraz zawiera osoby żyjące. Można je ukryć w Ustawieniach.</p></div><img id="exi" alt="Podgląd obrazu"></div><p class="act"><button id="exs" class="gl">Zapisz PNG</button><button id="exx">Anuluj</button></p></dialog>
 <dialog id="dlg"><div id="dw"><img id="dimg" alt="" draggable="false"><div id="dfr" hidden><i></i></div><button id="dp" aria-label="Poprzedni">‹</button><button id="dq" aria-label="Następny">›</button><div class="dz"><button id="zm" aria-label="Oddal">−</button><button id="zi" aria-label="Przybliż">+</button><button id="rl" aria-label="Obróć w lewo" title="Obróć w lewo (Shift+R)">⟲</button><button id="rr" aria-label="Obróć w prawo" title="Obróć w prawo (R)">⟳</button><button id="z1" title="Rozmiar rzeczywisty: piksel skanu to piksel ekranu">100%</button></div><div class="dt"><button id="ds1">Pokaż opis</button><button id="dx1">Zamknij</button></div></div><div class="info"><div id="ds" role="separator" aria-orientation="vertical" aria-label="Szerokość opisu" tabindex="0" title="Przeciągnij, żeby zmienić szerokość. Dwuklik przywraca domyślną."></div><div class="ib"><span id="dn"></span><div><button id="ds0" title="Sam skan (O)">Ukryj opis</button><button id="dx">Zamknij</button></div></div><p id="dres" role="status"></p><div id="dcap"></div></div></dialog>
 <script>
 {
@@ -281,7 +283,7 @@ const legK=()=>(naGal()?`<span>Gałęzie osoby w centrum (${esc(P.get(S.c).n)}):
 const wybK=()=>{const o=[...(S.c==ROOT?[['g','rodzina']]:[['g','gałęzie osoby w centrum'],['l','stałe rodziny']]),...(S.v=='fan'?[['s','pewność danych']]:[])];return o.length>1?`<label>Kolor <select id="mode">${opt(o,trybK())}</select></label>`:''};
 // „pewność danych” jest tylko w wachlarzu; inne widoki biorą wtedy ostatni wybór z pozostałych dwóch
 const trybK=()=>S.mode=='s'&&S.v!='fan'?store('drzewo-kolor')||'g':S.mode;
-const naGal=()=>trybK()!='l'&&S.c!=ROOT&&['fan','tree','rze','lst'].includes(S.v);
+const naGal=()=>trybK()!='l'&&S.c!=ROOT&&['fan','slo','tree','rze','lst'].includes(S.v);
 const col=p=>(naGal()?KG[galezie(S.c).k.get(p.id)]:COL[p.l])||'var(--wsp)',nak=p=>col(p).replace(')','-n)');
 // pokolenia przodków (z ochroną przed pętlami w danych)
 const pokol=od=>{const g=new Map([[od,0]]);let q=[od];while(q.length){const n=[];for(const i of q)for(const k of P.get(i).par)if(!g.has(k)){g.set(k,g.get(i)+1);n.push(k)}q=n}return g},gen=pokol(ROOT);
@@ -294,7 +296,7 @@ const obr=t=>t.split(/[.-]/).reverse(),iso=t=>obr(t).join('-'),pld=t=>obr(t).joi
 const wOkr=(p,k=NW.ok)=>{if(!p.dd)return false;const d=iso(p.dd),[a,b]=k=='all'?['','']:k=='daty'?NW.a&&NW.b?[NW.a,NW.b].sort():[NW.a,NW.b]:[dni(k-1),''];return d>=a&&(!b||d<=b)};
 const nowa=p=>NW.on&&wOkr(p),nwOpis=()=>{if(NW.ok!='daty')return NWO.find(x=>x[0]==NW.ok)?.[1]||'';const[a,b]=NW.a&&NW.b?[NW.a,NW.b].sort():[NW.a,NW.b];return a==b?a?pld(a):'wszystkie dni':[a&&'od '+pld(a),b&&'do '+pld(b)].filter(Boolean).join(' ')};
 const nwK=()=>NW.on&&NWD.length?`<span style="white-space:nowrap"><i class="nwi"></i>nowe osoby: ${nwOpis()}</span>`:'';
-const VS=[['Start',['home','Strona główna'],['sta','Statystyki']],['Drzewo',['fan','Wachlarz'],['tree','Klasyczne'],['rze','Rzeka'],['gwi','Gwiazdozbiór'],['lst','Lista'],['oso','Karta osoby']],['Oś czasu',['kro','Kronika'],['time','Paski życia']],['Mapa',['map','Mapa'],['place','Lista miejsc']],['Archiwum',['gal','Skany i zdjęcia'],['src','Źródła'],['siec','Powiązania']],...(D.odkrycia?.length||D.rozbudowa?[['Odkrycia',...(D.odkrycia?.length?[['odk','Odkrycia']]:[]),...(D.rozbudowa?[['roz','Rozbudowa drzewa']]:[]),...(D.odk_brak?.length||D.odk_blad?.length?[['nie','Bez wyniku i pomyłki']]:[])]]:[]),['Do zrobienia',['gap','Braki'],...(D.sprawy.length?[['iss','Do sprawdzenia']]:[]),...(D.wnioski.length?[['req','Wnioski']]:[])]];
+const VS=[['Start',['home','Strona główna'],['sta','Statystyki']],['Drzewo',['fan','Wachlarz'],['slo','Słoje'],['tree','Klasyczne'],['rze','Rzeka'],['gwi','Gwiazdozbiór'],['lst','Lista'],['oso','Karta osoby']],['Oś czasu',['kro','Kronika'],['time','Paski życia']],['Mapa',['map','Mapa'],['place','Lista miejsc']],['Archiwum',['gal','Skany i zdjęcia'],['src','Źródła'],['siec','Powiązania']],...(D.odkrycia?.length||D.rozbudowa?[['Odkrycia',...(D.odkrycia?.length?[['odk','Odkrycia']]:[]),...(D.rozbudowa?[['roz','Rozbudowa drzewa']]:[]),...(D.odk_brak?.length||D.odk_blad?.length?[['nie','Bez wyniku i pomyłki']]:[])]]:[]),['Do zrobienia',['gap','Braki'],...(D.sprawy.length?[['iss','Do sprawdzenia']]:[]),...(D.wnioski.length?[['req','Wnioski']]:[])]];
 $('#nav').innerHTML=VS.map(([n,a])=>`<button data-v="${a[0]}">${n}</button>`).join('');
 const link=id=>P.has(id)?`<button class="lnk" data-p="${id}">${esc(P.get(id).n)}</button>`:'';
 
@@ -323,7 +325,7 @@ function pz(svg,box,start,min=120){vb=[...(start||box)];S.v0=vb.join();const hom
  for(const t of['pointerup','pointercancel','pointerleave'])svg.addEventListener(t,e=>ps.delete(e.pointerId));
  svg.addEventListener('click',e=>{if(moved>5){e.stopPropagation();moved=0}},true);
  $('.zoom').onclick=e=>{const z=e.target.dataset.z;if(z=='0'){vb=[...home];set()}else if(z)zoom(z=='+'?1/1.3:1.3,vb[0]+vb[2]/2,vb[1]+vb[3]/2)}}
-const ZB='<div class="zoom"><button data-z="+" aria-label="Przybliż">+</button><button data-z="-" aria-label="Oddal">−</button><button data-z="0" aria-label="Pokaż całość" title="Pokaż całość">⤢</button></div>';
+const ZB='<div class="zoom"><button data-z="+" aria-label="Przybliż">+</button><button data-z="-" aria-label="Oddal">−</button><button data-z="0" aria-label="Pokaż całość" title="Pokaż całość">⤢</button></div>',ZE=ZB.replace('</div>','<button data-ex aria-label="Zapisz obraz" title="Zapisz obraz"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:block;margin:auto"><path d="M10 3v9M6 8.500l4 4 4-4M3 16.500h14"/></svg></button></div>');
 const opt=(a,v)=>a.map(([k,n])=>`<option value="${k}"${k==v?' selected':''}>${n}</option>`).join('');
 
 // ---------- osoba w centrum: to samo pole we wszystkich widokach drzewa ----------
@@ -345,8 +347,9 @@ function fan(){const c=P.get(S.c),span=240,a0=-90-span/2,R=[70],gl=(p,s=new Set(
  const sec=(r1,r2,a,b)=>`M${f(xy(r1,a))}A${r1} ${r1} 0 ${b-a>180?1:0} 1 ${f(xy(r1,b))}L${f(xy(r2,b))}A${r2} ${r2} 0 ${b-a>180?1:0} 0 ${f(xy(r2,a))}Z`;
  let o='',defs='',n=0,nw=0,hat=0,nl='',nn='';const wid=new Set();
  const cut=(s,w,fs)=>{const m=Math.floor(w/(fs*.52));return s.length>m?s.slice(0,Math.max(1,m-1))+'…':s};
- const nm=(p,w,fs)=>{if(p.n.length*fs*.52<=w)return p.n;const t=p.n.split(' ');return cut(t.length>2?t[0]+' '+t.at(-1):p.n,w,fs)};
- const two2=(p,w,fs)=>{if(p.n.length*fs*.52<=w)return[p.n];const t=p.n.split(' ');if(t.length<2)return[cut(p.n,w,fs)];return[cut(t.slice(0,-1).join(' ').length*fs*.52<=w?t.slice(0,-1).join(' '):t[0],w,fs),cut(t.at(-1),w,fs)]};
+ const zn=p=>p.n.replace(/\((imię|nazwisko) nieznane\)/g,'?');
+ const nm=(p,w,fs)=>{const n=zn(p);if(n.length*fs*.52<=w)return n;const t=n.split(' ');return cut(t.length>2?t[0]+' '+t.at(-1):n,w,fs)};
+ const two2=(p,w,fs)=>{const n=zn(p);if(n.length*fs*.52<=w)return[n];const t=n.split(' ');if(t.length<2)return[cut(n,w,fs)];return[cut(t.slice(0,-1).join(' ').length*fs*.52<=w?t.slice(0,-1).join(' '):t[0],w,fs),cut(t.at(-1),w,fs)]};
  let rows=[[{p:c,la:a0,lb:a0+span}]];
  for(let g=1;g<=RN;g++){const next=[],r1=R[g-1]+2,r2=R[g];
   rows[g-1].forEach(q=>{if(!q.p)return;const u=P.get(q.p.f)||null,v=P.get(q.p.mo)||null,m=q.la+(q.lb-q.la)*wg(u)/(wg(u)+wg(v)),h=Math.min(PRZ[g]||.05,.2*Math.min(m-q.la,q.lb-m))/2;if(wsz&&!u&&!v)return;next.push({p:u,a:q.la,b:m,la:q.la,lb:m-h,dz:q.p},{p:v,a:m,b:q.lb,la:m+h,lb:q.lb,dz:q.p})});
@@ -368,9 +371,49 @@ function fan(){const c=P.get(S.c),span=240,a0=-90-span/2,R=[70],gl=(p,s=new Set(
  $('#view').innerHTML=`<svg class="pz" role="img" aria-label="Wachlarz przodków: ${esc(c.n)}"><defs>${defs}<pattern id="hat" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="9" fill="#000" opacity=".3"/></pattern>${c.av?'<clipPath id="cc"><circle r="62"/></clipPath>':''}</defs>${o}${nn}${nl}
  <g data-p="${c.id}"><circle r="66" fill="${col(c)}" ${c.id==S.id?'stroke="var(--ink)" stroke-width="4"':''}/><text text-anchor="middle" fill="${nak(c)}" font-weight="700" font-size="18"><tspan x="0" y="-4">${esc(cw.join(' ').slice(0,14))}</tspan><tspan x="0" y="18">${esc(l2.slice(0,14))}</tspan></text>${nowa(c)?'<circle r="59" fill="none" stroke="var(--now)" stroke-width="4"/>':''}</g></svg>
  <div class="bar">${wybor()}<label>Pokolenia <select id="rings">${opt([...[4,5,6,7,8,9].map(x=>[x,x]),[99,`wszystkie (${mx})`]],S.rings)}</select></label>${wybK()}${WB}<small>${n} znanych przodków na wykresie${nw?`, w tym ${nw} za wątpliwym ogniwem`:''}</small></div>
- <div class="key">${S.mode!='s'?legK():Object.entries(STC).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join('')}${nl?WL:''}${hat?'<span><i class="hat"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${brakP(c)}${ZB}`;
+ <div class="key">${S.mode!='s'?legK():Object.entries(STC).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join('')}${nl?WL:''}${hat?'<span><i class="hat"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${brakP(c)}${ZE}`;
  $('#rings').onchange=e=>{S.rings=+e.target.value;draw()};
  const bb=wsz&&$('svg.pz').getBBox(),gm=podP(bb?bb.height+80:M+low+20);pz($('svg.pz'),bb?[bb.x-20,bb.y-gm,bb.width+40,bb.height+80+gm]:[-M-20,-M-gm,2*M+40,M+low+20+gm])}
+
+// ---------- słoje: przodkowie jako przekrój pnia ----------
+// odległość od środka = rok urodzenia, słój = rok; pole przekroju gałęzi to suma pól jej odgałęzień (reguła Leonarda da Vinci)
+function sloje(){const c=P.get(S.c),R0=2200,SK=32,PI=Math.PI,L=[],rk=p=>p.x?null:+(rokU(p).match(/\d{4}/)||[])[0]||null,b1=v=>v.toFixed(1);
+ // bez roku urodzenia środek jest szacowany z najbliższego przodka, który go ma
+ let y0=rk(c);for(let g=1,q=[c],s=new Set([c.id]);y0==null&&q.length;g++){q=q.flatMap(p=>p.par.filter(i=>!s.has(i)&&s.add(i)).map(i=>P.get(i)));const z=q.map(rk).filter(Boolean);if(z.length)y0=Math.max(...z)+SK*g}
+ y0??=NOW;L.push({p:c,g:0,y:y0,r:[],w:1,s:[c.id]});
+ for(const a of L)for(const[i,w]of[[a.p.f,-1],[a.p.mo,1]])if(P.has(i)&&!a.s.includes(i)){const p=P.get(i),b={p,g:a.g+1,y:rk(p)||a.y-SK,r:[],w,s:[...a.s,i]};a.r.push(b);L.push(b)}
+ const kon=Math.min(y0-30,...L.map(a=>a.y))-10,sk=R0/(y0-kon),W=[...L].reverse(),sum=(a,k)=>a.r.reduce((s,b)=>s+b[k],0);
+ // im bliżej środka kończy się gałąź, tym szerszy kąt; jeden rodzic albo rodzice tuż za osobą: podpis staje obok i dostaje własne miejsce
+ for(const a of W){a.d=(y0-a.y)*sk;const j=1/Math.max(a.d,300);a.li=sum(a,'li')||1;a.ci=a.g&&a.r.length==2&&Math.min(...a.r.map(b=>b.d))-a.d<150;a.ob=a.g?(a.ci?.9:a.r.length==1?.7:0)*j:0;a.k=(sum(a,'k')||j)+a.ob}
+ const prz=L[0].k*.035,cal=L[0].k+prz,kat=x=>-PI/2+2*PI*x/cal;L[0].od=prz/2;
+ for(const a of L){let o=a.od+(a.w<0?a.ob:0);for(const b of a.r){b.od=o;o+=b.k}}
+ for(const a of W){a.t=a.r.length?sum(a,'t')/a.r.length:kat(a.od+a.k/2);a.tp=a.ci?kat(a.od+(a.w<0?a.ob/2:a.k-a.ob/2)):a.t}
+ const pkt=(r,t)=>{r*=1+.012*Math.sin(3*t+1)+.008*Math.sin(5*t+2.4)+.004*Math.sin(11*t);return[r*Math.cos(t),r*Math.sin(t)]},n2=a=>a.map(b1).join(' ');
+ const kolo=r=>{const n=66,q=[...Array(n)].map((_,i)=>pkt(r,2*PI*i/n)),m=i=>q[i%n].map((v,k)=>(v+q[(i+1)%n][k])/2);return'M'+n2(m(n-1))+q.map((v,i)=>'Q'+n2(v)+' '+n2(m(i))).join('')+'Z'};
+ const sl=['','','',''];for(let y=y0-1;y>=kon;y--)sl[y==kon?3:y%50==0?2:y%10==0?1:0]+=kolo((y0-y)*sk);
+ let o=[[2,.13],[4,.25],[6,.36],[9,.4]].map(([w,m],i)=>`<path d="${sl[i]}" fill="none" stroke="var(--ink)" stroke-width="${w}" stroke-opacity="${m}"/>`).join(''),kr='',po='',pus=0,nl='',wat=0;
+ const gr=n=>7*Math.sqrt(n),mc=document.createElement('canvas').getContext('2d'),mie=(t,b)=>(mc.font=`${b} 100px "Hanken Grotesk","Segoe UI",sans-serif`,mc.measureText(t).width/100);
+ for(const a of W)for(const b of a.r){const t0=a.g?a.t:b.t,n=28;let d='';for(let i=0;i<=n;i++){const u=i/n,v=1-u;d+=(i?'L':'M')+n2(pkt(a.d+(b.d-a.d)*(.06*v*v*u+.75*v*u*u+u**3),t0+(b.t-t0)*(1.8*v*v*u+3*v*u*u+u**3)))}
+  if(b.p.wat)wat=1;o+=`<path d="${d}" fill="none" stroke="${col(b.p)}" stroke-width="${b1(gr(b.li))}" stroke-linecap="${b.p.wat?'butt':'round'}" stroke-linejoin="round"${b.p.wat?' stroke-dasharray="26 12"':''}/>`;
+  if(a.p.nop)nl+=`<path d="${d}" fill="none" stroke="var(--no)" stroke-width="6" stroke-dasharray="22 14"/>`}
+ for(const a of L){const p=a.p,[x,y]=pkt(a.d,a.t),q=a.q=a.g?Math.max(11,gr(a.li)*.5+7):74,pe=p.x||p.st=='Potwierdzone',k=a.g?col(p):'var(--ink)',ti=`<title>${esc(p.n)}, ${yrs(p)}${rel(p.id)?'\n'+esc(rel(p.id)):''}</title>`,XY=`cx="${b1(x)}" cy="${b1(y)}"`;if(!pe)pus=1;
+  kr+=`<g data-p="${p.id}">${ti}<circle ${XY} r="${b1(pe?q:q-2.5)}" fill="${pe?k:'var(--bg)'}"${pe?'':` stroke="${k}" stroke-width="5"`}/>${p.id==S.id?`<circle class="wyb" ${XY} r="${b1(q+9)}" fill="none" stroke="var(--ink)" stroke-width="7"/>`:''}${nowa(p)?`<circle class="wyb" ${XY} r="${b1(q+18)}" fill="none" stroke="var(--now)" stroke-width="8"/>`:''}`;
+  const im=p.n.split(' ')[0];if(!a.g){kr+=`<text y="${b1(Math.min(52,230/im.length)*.35)}" text-anchor="middle" font-size="${b1(Math.min(52,230/im.length))}" fill="${pe?'var(--bg)':'var(--ink)'}">${esc(im)}</text></g>`;continue}kr+='</g>';
+  // podpis: imię, nazwisko, lata; mieści się w rozwidleniu do rodziców i kończy przed najbliższym przodkiem na swojej drodze
+  const ur=rokU(p),zg=rokZ(p),nz=nazwisko(p),wi=p.x?[[p.n,400]]:[[nz?p.n.split(' ').slice(0,-1).join(' ')||'(imię ?)':p.n.split(' (')[0],400],[nz||'(nazwisko ?)',700],[!ur?'ur. ?'+(zg?', zm. '+zg:''):zg?ur+'–'+zg:'ur. '+ur,400]];
+  let luk=a.k/cal*2*PI*(a.d+100),px=[0,58,50,46,42][a.g]||36,mj=9e9;if(a.r.length==2&&!a.ci)luk=Math.min(luk,Math.max(1.05*(a.r[1].t-a.r[0].t)*(a.d+140),105));px=Math.min(px,luk/3.4);
+  if(!a.ci)for(const q2=[...a.r];q2.length;){const b=q2.pop();q2.push(...b.r);if(b.d*Math.abs(b.t-a.t)<3.6*px)mj=Math.min(mj,b.d-a.d-q-40)}mj=Math.max(mj,150);
+  px=Math.max(24,px*Math.min(1,mj/Math.max(...wi.slice(0,2).map(([t,b])=>mie(t,b)*px))));const pl=wi[2]?Math.max(20,px*.86*Math.min(1,mj/(mie(wi[2][0],400)*px*.86))):0;
+  const le=Math.cos(a.tp)<0,[lx,ly]=pkt(a.d,a.tp),of=a.ci?-36:q+20,bo=a.r.length==1?a.w*px*2.2:0;
+  po+=`<g data-p="${p.id}" transform="translate(${b1(lx)} ${b1(ly)}) rotate(${(a.tp*180/PI).toFixed(2)}) translate(${b1(of)} ${b1(bo)})${le?' rotate(180)':''}" text-anchor="${le?'end':'start'}" stroke="var(--bg)" stroke-linejoin="round" paint-order="stroke">${ti}${wi.map(([t,b],i)=>`<text y="${b1((i-(wi.length-1)/2)*1.1*px+px*.35)}" font-size="${b1(i==2?pl:px)}" font-weight="${b}" fill="var(--${i==2?'mut':'ink'})" stroke-width="${i==2?20:14}">${esc(t)}</text>`).join('')}</g>`}
+ let la='';for(let y=Math.ceil(kon/50)*50;y<y0-15;y+=50){const[x,z]=pkt((y0-y)*sk,-PI/2);la+=`<text x="${b1(x)}" y="${b1(z+12)}" text-anchor="middle" font-size="36" fill="var(--mut)" stroke="var(--bg)" stroke-width="24" stroke-linejoin="round" paint-order="stroke">${y}</text>`}
+ const N=new Set(L.map(a=>a.p.id)).size-1,PG=Math.max(...L.map(a=>a.g)),zn=L.slice(1).map(a=>rk(a.p)).filter(Boolean),op=`Znani przodkowie: ${N}. Pokolenia: ${PG}.${zn.length?` Najdawniejszy rok urodzenia: ${Math.min(...zn)}.`:''}`;
+ const wy=['Im dalej od środka, tym dawniej urodzony. Każdy słój to rok, mocniejszy to 10 lat.','Gałąź jest tak gruba, jak suma przekrojów jej odgałęzień.',(pus?'Puste kółko: osoba jeszcze nie w pełni potwierdzona. ':'')+'„ur. ?”: rok nieznany, miejsce szacowane.'];
+ $('#view').innerHTML=`<svg class="pz" role="img" aria-label="Przodkowie jako słoje drzewa: ${esc(c.n)}">${o}${nl}${kr}${la}${po}</svg>
+ <div class="bar">${wybor()}${wybK()}${WB}<small>${wy[0]}</small></div>
+ <div class="key">${legK()}${pus?'<span><i style="border-radius:50%;border:2px solid var(--mut)"></i>osoba nie w pełni potwierdzona</span>':''}<span>„ur. ?”: miejsce szacowane</span>${nl?WL:''}${wat?'<span><i class="ln" style="border-top:3px dashed var(--mut)"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${brakP(c)}${ZE}`;
+ S.op={op,wy};
+ const gm=podP(4700);pz($('svg.pz'),[-2450,-2350-gm,4900,4700+gm])}
 
 // ---------- drzewo ----------
 const CW=178,CH=78,GX=14,GY=60;
@@ -378,7 +421,7 @@ const CW=178,CH=78,GX=14,GY=60;
 const KRW=new Map(),krewni=od=>{if(!KRW.has(od)){const g=[od],s=new Set(g);for(const i of g){const p=P.get(i);if(!p.nop)for(const f of p.par)if(!s.has(f)){s.add(f);g.push(f)}}
  const q=[...s];for(const i of q)for(const c of P.get(i).ch)if(!s.has(c)&&!P.get(c).nop){s.add(c);q.push(c)}KRW.set(od,s)}return KRW.get(od)};
 const obcy=p=>!p.wat&&!krewni(S.c).has(p.id),blady=p=>`color-mix(in srgb,${col(p)} 38%,var(--bg))`;
-function card(p,x,y,main){const t=p.av?48:0,mx=t?12:17,wn=p.n.split(' '),im=wn.length>1?wn.slice(0,-1).join(' '):'',cl=s=>s.length>mx+1?s.slice(0,mx)+'…':s,[w1,w2]=[cl(im.length>mx+1?wn[0]:im),cl(wn.at(-1))],ob=obcy(p),kc=ob?blady(p):col(p),nc=ob?'var(--ink)':nak(p),fl=p.id==S.c?nc:ob?'var(--mut)':'var(--ink)';const hid=(p.ch.length&&!main.kids)||(p.par.length&&!main.par);
+function card(p,x,y,main){const t=p.av&&!S.ob?48:0,mx=t?12:17,wn=p.n.split(' '),im=wn.length>1?wn.slice(0,-1).join(' '):'',cl=s=>s.length>mx+1?s.slice(0,mx)+'…':s,[w1,w2]=[cl(im.length>mx+1?wn[0]:im),cl(wn.at(-1))],ob=obcy(p),kc=ob?blady(p):col(p),nc=ob?'var(--ink)':nak(p),fl=p.id==S.c?nc:ob?'var(--mut)':'var(--ink)';const hid=(p.ch.length&&!main.kids)||(p.par.length&&!main.par);
  return`<g data-p="${p.id}" transform="translate(${x-CW/2} ${y})"><title>${esc(p.n)}, ${yrs(p)}${rel(p.id)?'\n'+esc(rel(p.id))+(S.c==ROOT?'':' ('+esc(wzgl())+')'):''}</title><rect width="${CW}" height="${CH}" rx="6" fill="${p.id==S.c?kc:ob?'var(--bg)':'var(--card)'}" stroke="${p.id==S.id?'var(--ink)':kc}" stroke-width="${p.id==S.id?3.5:1.5}"${p.wat?' stroke-dasharray="7 4"':''}/>${nowa(p)?`<rect x="-4" y="-4" width="${CW+8}" height="${CH+8}" rx="9.5" fill="none" stroke="var(--now)" stroke-width="2.8"/>`:''}${p.id==S.c?'':`<rect width="7" height="${CH}" rx="3" fill="${kc}"/>`}
  ${t?`<svg x="13" y="9" width="46" height="60" viewBox="0 0 46 60"${ob?' opacity=".55"':''}><image href="${p.av.img}" width="46" height="60" preserveAspectRatio="xMidYMin slice"/></svg>`:''}
  <text x="${t+18}" y="${w1?25:35}" font-size="15.5" font-weight="600" fill="${fl}">${w1?`${esc(w1)}<tspan x="${t+18}" dy="19">${esc(w2)}</tspan>`:esc(w2)}</text><text x="${t+18}" y="${w1?65:57}" font-size="14.5" fill="${p.id==S.c?nc:'var(--mut)'}">${esc(p.x?'':(rokU(p)||'?')+' – '+(rokZ(p)||(p.alive?'':'?')))}</text>${hid?`<circle cx="${CW-12}" cy="${CH-12}" r="4" fill="${p.id==S.c?nc:kc}"/>`:''}</g>`}
@@ -409,7 +452,7 @@ function tree(){const RD=S.rod&&P.has(S.rod)?S.rod:null,CE=RD||S.c,UP=RD?0:S.up,
   let x=x1-ro.length*st,gi=0;for(const[k,l]of gp){const ws=k.split(',').find(i=>c.par.includes(i)),dr=P.get(k.split(',').find(i=>i!=ws)),b=-GY/2-14-gi++*6,xs=l.map(i=>{x-=st;put(P.get(i),x,0,{kids:0,par:0});D2(`M${x} 0V${b}`);return x}),rx=RX.get(ws);prz=1;
    D2(`M${rx} ${-GY}V${b}H${xs.at(-1)}`);ln+=`<text x="${xs.at(-1)-CW/2}" y="${b-7}" font-size="13" fill="var(--mut)">${dr.s=='K'?'matka':'ojciec'}: ${esc(dr.n)}</text>`}}
  const heads=LN.map(l=>{let p=[...gen].filter(([i])=>P.get(i).l==l).sort((a,b)=>a[1]-b[1])[0];if(!p)return'';let q=P.get(p[0]),u=new Set;while(P.has(q.f)&&!u.has(q.f)){u.add(q.f);q=P.get(q.f)}return`<option value="${q.id}"${q.id==RD?' selected':''}>${l}: od ${esc(q.n)}</option>`}).join('');
- $('#view').innerHTML=`<svg class="pz" role="img" aria-label="Drzewo: ${esc(c.n)}">${ln}${nl}${cards}</svg><div class="bar">${wybor()}${RD?'':`<label>Przodkowie <select id="up">${opt([0,1,2,3,4,5,6].map(x=>[x,x]),S.up)}</select></label><label>Potomkowie <select id="down">${opt([[0,0],[1,1],[2,2],[3,3],[4,4],[20,'wszyscy']],S.down)}</select></label>`}${wybK()}<select id="head" aria-label="Pokaż całą rodzinę"><option value="">Pokaż całą rodzinę…</option>${heads}</select>${RD?`<button id="rdx">Zamknij podgląd rodziny</button>`:''}${WB}</div><div class="key">${naGal()?legK():''}<span>Kropka na karcie: są dalsi krewni. Dwuklik ustawia osobę w centrum, kółko myszy przybliża.</span>${prz?'<span><i class="ln" style="border-top:2px dotted var(--mut)"></i>rodzeństwo przyrodnie: wspólne tylko jedno z rodziców</span>':''}${nl?WL:''}${cards.includes('color-mix')?`<span><i style="background:color-mix(in srgb,var(--ink) 25%,var(--bg))"></i>wyblakła karta: bez wspólnych przodków z: ${esc(P.get(S.c).n)}</span>`:''}${cards.includes('stroke-dasharray')?'<span><i class="ram"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${ZB}`;
+ $('#view').innerHTML=`<svg class="pz" role="img" aria-label="Drzewo: ${esc(c.n)}">${ln}${nl}${cards}</svg><div class="bar">${wybor()}${RD?'':`<label>Przodkowie <select id="up">${opt([0,1,2,3,4,5,6].map(x=>[x,x]),S.up)}</select></label><label>Potomkowie <select id="down">${opt([[0,0],[1,1],[2,2],[3,3],[4,4],[20,'wszyscy']],S.down)}</select></label>`}${wybK()}<select id="head" aria-label="Pokaż całą rodzinę"><option value="">Pokaż całą rodzinę…</option>${heads}</select>${RD?`<button id="rdx">Zamknij podgląd rodziny</button>`:''}${WB}</div><div class="key">${naGal()?legK():''}<span>Kropka na karcie: są dalsi krewni. Dwuklik ustawia osobę w centrum, kółko myszy przybliża.</span>${prz?'<span><i class="ln" style="border-top:2px dotted var(--mut)"></i>rodzeństwo przyrodnie: wspólne tylko jedno z rodziców</span>':''}${nl?WL:''}${cards.includes('color-mix')?`<span><i style="background:color-mix(in srgb,var(--ink) 25%,var(--bg))"></i>wyblakła karta: bez wspólnych przodków z: ${esc(P.get(S.c).n)}</span>`:''}${cards.includes('stroke-dasharray')?'<span><i class="ram"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${ZE}`;
  if(!RD){$('#up').onchange=e=>{S.up=+e.target.value;draw()};$('#down').onchange=e=>{S.down=+e.target.value;draw()}}else $('#rdx').onclick=()=>{S.rod=null;S.id=S.c;draw();side();zapisz()};
  $('#head').onchange=e=>{if(e.target.value){S.rod=S.id=e.target.value;go()}else if(RD)$('#rdx').click()};
  const e=$('svg.pz'),q=e.getBoundingClientRect(),gm=podP(box[3]-box[1]+70),full=[box[0]-30,box[1]-gm,box[2]-box[0]+60,box[3]-box[1]+70+gm],k=1.35;
@@ -947,7 +990,7 @@ function side(){const p=P.get(S.id),ds=p.docs.filter(d=>d.img&&d!=p.av),ot=p.iss
  ${rodzina(p).map(([t,l])=>`<p class="skr"><small>${t}</small><br>${t.startsWith('Rodzeństwo')&&l.length>4?`<button class="lnk" data-ka="${p.id}">${ile(l.length,'osoba','osoby','osób')}</button>`:l.map(i=>`<span class="${nowa(P.get(i))?'nowa':''}"><i class="dot" style="background:${col(P.get(i))}"></i>${link(i)}</span>`).join('')}</p>`).join('')}
  ${ds.length?`<div class="thumbs">${ds.slice(0,ds.length>4?3:4).map(d=>`<img data-d="${d.id}" src="${mini(d)}" alt="${esc(d.t)}" title="${esc(ttl(d))}">`).join('')}${ds.length>4?`<button data-ka="${p.id}">+${ds.length-3}</button>`:''}</div>`:''}
  ${ot?`<p class="skr"><button class="lnk hi" data-ka="${p.id}">Do sprawdzenia: ${ot}</button></p>`:''}`;
- $('#cls').onclick=()=>{$('#side').hidden=true;if(['fan','tree'].includes(S.v))draw(true)};$('#side').scrollTop=0;if(S.v=='oso'){const n=S.ko!=p.id;osoba();if(n)$('#view').scrollTop=0}}
+ $('#cls').onclick=()=>{$('#side').hidden=true;if(['fan','slo','tree'].includes(S.v))draw(true)};$('#side').scrollTop=0;if(S.v=='oso'){const n=S.ko!=p.id;osoba();if(n)$('#view').scrollTop=0}}
 function osoba(){const p=P.get(S.id),N=[];S.ko=p.id;
  const bd=`<button class="fn nn" data-fn="0" title="${p.src?.length?'Tylko źródła ogólne, przypisane do osoby':'Nie ma żadnego źródła'}">bez dowodu</button>`;
  const fn=e=>{let i=N.indexOf(e);if(i<0)i=N.push(e)-1;return`<button class="fn g-${e.o}" data-fn="${i+1}" title="${OC[e.o]}" aria-label="Przypis ${i+1}: ${OC[e.o].toLowerCase()}">${i+1}</button>`};
@@ -1004,11 +1047,41 @@ function siec(){S.sk??='all';S.sa??=!SL.has(S.id);const ok=x=>S.sk=='all'||x.k==
 // osoba wybrana na siatce albo w wyszukiwarce
 const wSieci=i=>{if(S.sa)return draw(true);if(!SL.has(i))return;const nowa=!S.se?.has(i),wid=S.sg?.includes(i);if(nowa){if(!wid)S.se=new Set;S.se.add(i)}draw(!nowa)};
 
-const F={home,sta,fan,tree,rze:rzeka,gwi:gwiazdy,lst,oso:osoba,kro:kronika,odk,roz,nie,time,map,place,src,siec,gal,gap,iss,req};
+const F={home,sta,fan,slo:sloje,tree,rze:rzeka,gwi:gwiazdy,lst,oso:osoba,kro:kronika,odk,roz,nie,time,map,place,src,siec,gal,gap,iss,req};
 // menu: zakładka pamięta ostatnio wybrany sposób przedstawiania
 function menu(){$('#nav').querySelectorAll('button').forEach((b,i)=>{const w=VS[i].slice(1),t=w.some(x=>x[0]==S.v);b.toggleAttribute('aria-current',false);if(t){b.setAttribute('aria-current','page');b.dataset.v=S.v;$('#sub').hidden=w.length<2||S.v=='home';$('#sub').innerHTML=w.map(([k,n])=>`<button data-v="${k}"${k==S.v?' aria-current="page"':''}>${n}</button>`).join('')}})}
-function draw(keep){S.onv=null;clearInterval(S.mt);S.mt=0;const v=$('#view'),y=v.scrollTop,o=keep&&vb&&vb.join()!=S.v0&&vb;v.className=['fan','tree','map','gwi','siec'].includes(S.v)?'':S.v=='gal'?'doc desk':S.v=='home'?'doc pow':'doc';store('drzewo-centrum',S.c);F[S.v]();menu();
+function draw(keep){S.onv=null;clearInterval(S.mt);S.mt=0;const v=$('#view'),y=v.scrollTop,o=keep&&vb&&vb.join()!=S.v0&&vb;v.className=['fan','slo','tree','map','gwi','siec'].includes(S.v)?'':S.v=='gal'?'doc desk':S.v=='home'?'doc pow':'doc';store('drzewo-centrum',S.c);F[S.v]();menu();
  if(o&&$('svg.pz')){for(let i=0;i<4;i++)vb[i]=o[i];$('svg.pz').setAttribute('viewBox',vb.join(' '))}v.scrollTop=keep?y:0}
+// ---------- zapis obrazu: Wachlarz, Słoje, Klasyczne ----------
+// strona otwarta z dysku nie może wczytać plików ze zdjęciami do obrazu, więc na czas rysowania (S.ob) karty są bez portretów
+const ROZ={a4:['A4',2480,3508],a3:['A3',3508,4961],a2:['A2',4961,7016],kw:['Kwadrat',4000,4000]},mca=document.createElement('canvas').getContext('2d'),szT=(t,z,b=400)=>(mca.font=`${b} 100px "Hanken Grotesk","Segoe UI",sans-serif`,mca.measureText(t).width*z/100);
+// rysunek w całości, bez zaznaczenia, z kolorami wpisanymi na stałe; potem ekran wraca do poprzedniego stanu
+function zdejmij(jasne){const h=document.documentElement,j=h.classList.contains('jasny'),id=S.id,z=vb,o={};h.classList.toggle('jasny',jasne);S.id='';S.ob=1;S.op=null;
+ try{F[S.v]();const s=$('svg.pz'),k=s.cloneNode(true),B=k.querySelectorAll('*'),C=e=>getComputedStyle(e),i=document.createElement('i');$('#view').append(i);for(const v of['bg','ink','mut','rule']){i.style.color=`var(--${v})`;o[v]=C(i).color}
+  s.querySelectorAll('*').forEach((e,n)=>{for(const w of['fill','stroke'])if(/var\(|mix\(/.test(e.getAttribute(w)||''))B[n].setAttribute(w,C(e)[w])});k.querySelectorAll('title').forEach(e=>e.remove());for(const a of['class','role','aria-label'])k.removeAttribute(a);
+  const b=s.getBBox(),m=Math.max(b.width,b.height)*.012;o.box=[b.x-m,b.y-m,b.width+2*m,b.height+2*m];o.svg=k;o.op=S.op?.op||(S.v=='fan'?$('.bar small').textContent:'');o.wy=S.op?.wy||[];
+  o.leg=[...document.querySelectorAll('.key span')].filter(e=>e.querySelector('i')).map(e=>{const c=C(e.querySelector('i')),pe=!/^rgba\(.*, 0\)$|^transparent$/.test(c.backgroundColor);return{t:e.textContent,f:pe?c.backgroundColor:'none',s:pe?'none':c.borderTopColor,ln:c.borderTopStyle!='solid'&&c.borderTopStyle!='none'}})}
+ finally{h.classList.toggle('jasny',j);S.id=id;S.ob=0;S.op=null;vb=z;draw(true)}return o}
+// układ strony w jednostkach, w których krótszy bok ma 1000
+function strona(o,x){const[,a,b]=ROZ[x.f],[W,H]=x.u=='h'?[b,a]:[a,b],k=1000/Math.min(W,H),w=W*k,h=H*k,mx=w/2,M=x.r=='0'?36:58,T=(y,z,f,t,g=400)=>`<text x="${mx}" y="${y}" font-size="${z}" font-weight="${g}" fill="${f}" text-anchor="middle">${esc(t)}</text>`,mies=(t,z,g)=>Math.min(z,z*(w-2*M-20)/Math.max(1,szT(t,z,g)));let g=M,d=h-M,e='';
+ if(x.r!='0')e+=`<rect x="26" y="26" width="${w-52}" height="${h-52}" fill="none" stroke="${o.ink}" stroke-width="1.6"/>`+(x.r=='2'?`<rect x="33" y="33" width="${w-66}" height="${h-66}" fill="none" stroke="${o.ink}" stroke-width=".8"/>`:'');
+ if(x.t){const z=mies(x.t,46,700);g+=z*.95;e+=T(g,z,o.ink,x.t,700);if(o.op){const q=mies(o.op,16);g+=q*1.7;e+=T(g,q,o.mut,o.op)}g+=18}
+ if(x.l){const z=12.5,R=[[]];let s=0;for(const l of o.leg){const q=szT(l.t,z)+34;if(s+q>w-2*M&&R.at(-1).length){R.push([]);s=0}R.at(-1).push([l,q]);s+=q}
+  let y=d-4;for(const t of[...o.wy].reverse()){e+=T(y,mies(t,11.5),o.mut,t);y-=17}if(o.wy.length&&o.leg.length)y-=6;
+  if(o.leg.length)for(const r of R.reverse()){let q=mx-r.reduce((s,v)=>s+v[1],-16)/2;for(const[l,n]of r){e+=(l.ln?`<path d="M${q-3} ${y-4.4}h14" stroke="${l.s}" stroke-width="2" stroke-dasharray="4 2.5"/>`:`<circle cx="${q+4}" cy="${y-4.4}" r="${l.s=='none'?5:4.2}" fill="${l.f}" stroke="${l.s}" stroke-width="1.6"/>`)+`<text x="${q+14}" y="${y}" font-size="${z}" fill="${o.ink}">${esc(l.t)}</text>`;q+=n}y-=20}d=y-4}
+ const c=o.svg.cloneNode(true);for(const[n,v]of Object.entries({x:M,y:g,width:w-2*M,height:Math.max(50,d-g),viewBox:o.box.join(' ')}))c.setAttribute(n,v);
+ const ff=[...document.styleSheets].flatMap(q=>[...q.cssRules]).filter(r=>r instanceof CSSFontFaceRule).map(r=>r.cssText).join('');
+ return{W,H,src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${w} ${h}" font-family="'Hanken Grotesk','Segoe UI',sans-serif"><style>${ff}</style><rect width="${w}" height="${h}" fill="${o.bg}"/>${new XMLSerializer().serializeToString(c)}${e}</svg>`)}}
+let EX;
+function eksport(){const j=document.documentElement.classList.contains('jasny');EX=zdejmij(j);EX.j=j;$('#ext').value=P.get(S.c).n;$('#exo').value=EX.box[2]>EX.box[3]*1.15?'h':'v';$('#exb').value=j?'1':'0';$('#exz').hidden=HIDE||![...EX.svg.querySelectorAll('[data-p]')].some(e=>LIV.has(e.dataset.p));$('#exs').textContent='Zapisz PNG';podgl();$('#exp').showModal()}
+const exo=()=>({t:$('#ext').value.trim(),f:$('#exf').value,u:$('#exo').value,r:$('#exr').value,l:$('#exl').checked}),podgl=()=>{const j=$('#exb').value=='1';if(j!=EX.j){EX=zdejmij(j);EX.j=j}$('#exo').disabled=$('#exf').value=='kw';$('#exi').src=strona(EX,exo()).src};
+$('#exp').oninput=podgl;$('#exx').onclick=()=>$('#exp').close();
+$('#exs').onclick=async()=>{const b=$('#exs'),x=exo();b.disabled=true;b.textContent='Zapisuję…';
+ try{const{W,H,src}=strona(EX,x),im=new Image();im.src=src;await im.decode();const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
+  const q=await new Promise(r=>c.toBlob(r,'image/png'));if(!q)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(q);a.download=`${VS[1].find(v=>v[0]==S.v)[1]} - ${(x.t||P.get(S.c).n).replace(/[\\/:*?"<>|]/g,'')}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);b.textContent='Zapisz PNG';$('#exp').close()}
+ catch{b.textContent='Nie udało się. Spróbuj mniejszego formatu.'}b.disabled=false};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ex]'))eksport()});
+
 // widoki, które otwierają się bez karty osoby
 const BOK=['home','oso','rze','gwi','sta','kro','time','map','place','src','siec','iss','odk','roz','nie','gal','gap','req'];
 // „Wstecz” i „Dalej”: każde przejście to wpis w historii; przed kliknięciem zapisuje się miejsce, w którym byłeś
@@ -1095,7 +1168,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-ka],[data-
  else if(d.c){if(d.to){centrum(d.c);S.v=d.to;go()}else ustaw(d.c)}
  else if(d.m){S.pl=d.m;if(d.to){S.v=d.to;$('#side').hidden=true;zapisz()}draw()}else if(d.g){S.ak=d.g;S.aq='';draw()}
  else if(d.d){const x=DK.get(d.d);show(x,t.closest('aside,.oso')?P.get(S.id).docs.filter(q=>q.img):[x])}
- else if(d.p){const zn=t.closest('svg,#hits');S.id=d.p;$('#hits').innerHTML='';side();$('#side').hidden=false;if(['fan','tree'].includes(S.v)&&zn)setTimeout(()=>draw(true),260);if(S.v=='siec')wSieci(d.p);zapisz()}});
+ else if(d.p){const zn=t.closest('svg,#hits');S.id=d.p;$('#hits').innerHTML='';side();$('#side').hidden=false;if(['fan','slo','tree'].includes(S.v)&&zn)setTimeout(()=>draw(true),260);if(S.v=='siec')wSieci(d.p);zapisz()}});
 document.addEventListener('dblclick',e=>{const t=e.target.closest('svg [data-p]');if(t){centrum(t.dataset.p);go()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('img[tabindex],canvas[tabindex]'))e.target.click()});
 const flat=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
