@@ -1,27 +1,62 @@
-# Drzewo genealogiczne w przeglądarce: szablon
+<p align="center">
+  <img src="podglad/baner.jpg" alt="Drzewo genealogiczne w przeglądarce: wachlarz pięciu pokoleń przodków" width="100%">
+</p>
 
-Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, rzeka pokoleń, gwiazdozbiór 3D, oś czasu, mapa z dawnymi granicami, archiwum skanów z odczytami, źródła przy każdym fakcie i lista braków. To jeden plik HTML, działa bez internetu i bez instalowania czegokolwiek.
+<p align="center">
+  <img src="https://img.shields.io/badge/wersja-1.1-a8ccf0" alt="wersja 1.1">
+  <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
+  <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
+  <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
+</p>
 
-![Rzeka pokoleń: życie przodków na osi czasu](podglad/rzeka.jpg)
+<p align="center">
+  <b><a href="https://github.com/puchatek11/drzewo-genealogiczne-szablon/archive/refs/heads/main.zip">⬇ Pobierz szablon (ZIP)</a></b>
+  &nbsp;·&nbsp; <a href="#jak-zrobić-z-tego-swoje-drzewo">Jak zacząć</a>
+  &nbsp;·&nbsp; <a href="#zobacz-jak-to-wygląda">Zrzuty ekranu</a>
+  &nbsp;·&nbsp; <a href="ZMIANY.md">Co nowego</a>
+</p>
 
-| | |
+Twoja rodzina na jednej stronie: drzewo, mapa wędrówek, oś czasu i skany aktów, a przy każdym fakcie jego źródło.
+Opowiadasz swojemu AI, co wiesz, ono wypełnia tabele, a strona buduje się z nich sama. Wszystko zostaje na Twoim komputerze, a gotową stronę otwierasz bez internetu i bez instalowania czegokolwiek.
+
+**Wypróbuj w minutę:** pobierz ZIP, rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich. Osoby, dokumenty i zdjęcia są zmyślone, potem zastąpisz je swoimi.
+
+## Zobacz, jak to wygląda
+
+### Mapa, na której zmieniają się granice
+
+![Mapa z granicami od 1800 do 2020 roku i miejscami rodziny](podglad/mapa.gif)
+
+Wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z zaborami i okupacją. Trzy style: polityczny, fizyczny i sztabowy.
+
+### Rzeka pokoleń
+
+![Życie każdego przodka jako wstęga na osi czasu](podglad/rzeka.jpg)
+
+Kto żył w tym samym czasie i ile miał wtedy lat.
+
+### Skany z odczytem
+
+![Skan aktu ślubu z zaznaczonym wpisem i odczytem obok](podglad/skan.jpg)
+
+Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
+
+### I jeszcze
+
+| Gwiazdozbiór 3D | Widok klasyczny |
 |---|---|
-| ![Wachlarz przodków](podglad/wachlarz.jpg) | ![Gwiazdozbiór wszystkich osób w 3D](podglad/gwiazdozbior.jpg) |
-| ![Mapa wędrówek rodziny z dawnymi granicami](podglad/mapa.jpg) | ![Skan aktu z zaznaczonym wpisem i odczytem](podglad/skan.jpg) |
+| ![Wszystkie osoby jako gwiazdy, im niżej, tym dawniej urodzone](podglad/gwiazdozbior.jpg) | ![Klasyczne drzewo z portretami](podglad/klasyczne.jpg) |
+| **Kronika rodziny** | **Karta osoby** |
+| ![Dokumenty ułożone rok po roku](podglad/kronika.jpg) | ![Rodzina, oś życia i źródła jednej osoby](podglad/osoba.jpg) |
 
 ## Co potrafi strona
 
-- **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń (życie każdego przodka jako wstęga), gwiazdozbiór wszystkich osób w 3D i lista.
+- **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń, gwiazdozbiór wszystkich osób w 3D i lista.
 - **Pokrewieństwo względem dowolnej osoby:** dla Ciebie to dziadek, a dla Twojego ojca teść. Strona wylicza to sama.
-- **Mapa z suwakiem lat:** wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z podziałem na zabory i okupację. Trzy style: polityczny, fizyczny i sztabowy.
-- **Archiwum:** skany z zaznaczonym wpisem i odczytem, a przy każdym fakcie jego źródło.
+- **Archiwum:** metryki, prasa, nagrobki i portrety z odczytami i wyszukiwarką.
 - **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
 - **Wnioski oddzielone od faktów:** gdy połączenie dwóch osób to Twój wniosek, a nie zapis w akcie, widać to na karcie.
-
-## Jak zacząć
-
-Pobierz całość (na GitHubie: zielony przycisk **Code → Download ZIP**), rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich.
-Wszystkie osoby, dokumenty i zdjęcia są zmyślone. Pokazują, co strona potrafi, a potem zastępujesz je swoimi.
+- **Duże drzewa:** miniatury skanów leżą w osobnych plikach, więc strona nie puchnie od setek dokumentów.
 
 ## Jak zrobić z tego swoje drzewo
 
@@ -64,7 +99,8 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 
 | Plik lub folder | Do czego służy |
 |---|---|
-| `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie |
+| `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie. Działa razem z tym folderem |
+| `miniatury` | zmniejszone skany dla strony, robi je `buduj.py` |
 | `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
 | `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
 | `.claude` | role agentów; na Macu ten folder jest ukryty |
@@ -75,6 +111,7 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 | `buduj.py` | robi stronę z tabel |
 | `silnik` | wygląd strony i mapa z dawnymi granicami |
 | `podglad` | obrazki do tego pliku, można skasować |
+| `ZMIANY.md` | co doszło w kolejnych wersjach i jak przejść na nowszą |
 
 ## Gdy chcesz zbudować stronę bez AI
 
@@ -91,7 +128,7 @@ Na Macu wpisz `python3` zamiast `python`.
 
 `Drzewo.html` zawiera wszystkie dane, także osób żyjących. Nie wrzucaj go do internetu.
 Jeśli trzymasz swoje drzewo na GitHubie, ustaw repozytorium jako **prywatne**. Fork publicznego repozytorium jest zawsze publiczny, więc zamiast forka pobierz ZIP.
-Do wysłania rodzinie ustaw w `ustawienia.txt` `wersja_bez_zyjacych = tak`. Powstanie drugi plik, bez nazwisk i danych osób żyjących. Mimo to przejrzyj go przed wysłaniem.
+Do wysłania rodzinie ustaw w `ustawienia.txt` `wersja_bez_zyjacych = tak`. Powstanie `Drzewo_bez_zyjacych.html`, jeden plik z miniaturami w środku, bez nazwisk i danych osób żyjących. Mimo to przejrzyj go przed wysłaniem.
 AI w chmurze widzi to, co mu dasz.
 
 ## Licencja

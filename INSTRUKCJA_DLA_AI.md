@@ -2,7 +2,7 @@
 
 Pomagasz właścicielowi tego folderu zrobić własne drzewo genealogiczne. Rozmawiaj po polsku, chyba że woli inaczej.
 
-Dane są w tabelach `dane/*.csv` i w `ustawienia.txt`. `python buduj.py` robi z nich `Drzewo.html`. Nie edytuj `Drzewo.html`, bo każde budowanie go nadpisuje.
+Dane są w tabelach `dane/*.csv` i w `ustawienia.txt`. `python buduj.py` robi z nich `Drzewo.html`. Nie edytuj `Drzewo.html`, bo każde budowanie go nadpisuje. Miniatury skanów skrypt trzyma w folderze `miniatury`, sam je robi i sam usuwa niepotrzebne. `Drzewo.html` działa tylko razem z tym folderem.
 Teraz w tabelach jest zmyślona rodzina Brzozowskich. Służy za wzór wypełnienia.
 
 ## Zasady
@@ -58,7 +58,7 @@ python -m pip install pillow     (raz)
 python buduj.py                  (po każdej zmianie)
 ```
 
-Skrypt wypisuje problemy z tabelami. `BŁĄD` zatrzymuje budowanie, `UWAGA` nie, ale każdą sprawdź: nieznane ID, zły format daty, brak pliku, matka młodsza od dziecka, miejsce bez współrzędnych. Praca jest skończona, gdy skrypt nie zgłasza błędów, a uwagi są poprawione albo omówione z właścicielem. Na koniec otwórz stronę i zajrzyj do zmienionych zakładek.
+Skrypt wypisuje problemy z tabelami. `BŁĄD` zatrzymuje budowanie, `UWAGA` nie, ale każdą sprawdź: nieznane ID, zły format daty, matka młodsza od dziecka, miejsce bez współrzędnych. Brakujący albo uszkodzony skan to `BŁĄD`: poprzednia strona zostaje wtedy bez zmian. Praca jest skończona, gdy skrypt nie zgłasza błędów, a uwagi są poprawione albo omówione z właścicielem. Na koniec otwórz stronę i zajrzyj do zmienionych zakładek.
 
 Jeśli nie możesz uruchomić Pythona, oddaj właścicielowi gotowe pliki CSV i podaj mu te dwa polecenia.
 

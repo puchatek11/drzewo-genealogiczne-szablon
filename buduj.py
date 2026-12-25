@@ -4,11 +4,12 @@ Uruchomienie:  python buduj.py
 Wymaga Pythona 3.9 lub nowszego, a gdy w drzewie są zdjęcia, także biblioteki Pillow:  pip install pillow
 
 Tabele i oryginały zdjęć są tylko czytane. Zapisywane są:
-  Drzewo.html                  pełne drzewo, z miniaturami w środku
-  Drzewo_bez_zyjacych.html     tylko gdy w ustawienia.txt jest: wersja_bez_zyjacych = tak
+  Drzewo.html                  pełne drzewo; działa razem z tym folderem
+  miniatury/                   zmniejszone skany dla strony. Powstają tylko dla nowych i zmienionych plików, niepotrzebne znikają same
+  Drzewo_bez_zyjacych.html     tylko gdy w ustawienia.txt jest: wersja_bez_zyjacych = tak; jeden plik z miniaturami w środku
 Na końcu skrypt wypisuje, co w tabelach wymaga poprawy. BŁĄD zatrzymuje budowanie, UWAGA nie.
 """
-import base64, csv, html, io, json, re, sys
+import base64, csv, hashlib, html, io, json, os, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -111,25 +112,51 @@ def ustawienia():
 
 
 # ---------- obrazy ----------
-def otworz(p):
+MINI = TU / 'miniatury'
+uzyte_mini, nowe_mini = set(), []
+
+
+def pillow():
     try:
         from PIL import Image, ImageOps
     except ImportError:
         sys.exit('Do zdjęć potrzebna jest biblioteka Pillow. Zainstaluj ją poleceniem:  python -m pip install pillow')
-    with Image.open(p) as im:
-        return ImageOps.exif_transpose(im).convert('RGB')
+    return Image, ImageOps
 
 
-def miniatura(im, bok, jakosc):
-    im = im.copy()
-    im.thumbnail((bok, bok))
-    b = io.BytesIO()
-    im.save(b, 'JPEG', quality=jakosc, optimize=True)
-    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+def rozmiar(p):
+    """Wymiary po uwzględnieniu obrotu z EXIF; czyta tylko nagłówek pliku."""
+    with pillow()[0].open(p) as im:
+        w, h = im.size
+        if im.getexif().get(274, 1) >= 5:
+            w, h = h, w
+    return dict(r=round(w / h, 3), W=w, H=h, full=1)
 
 
-def rozmiar(im):
-    return dict(r=round(im.width / im.height, 3), W=im.width, H=im.height, full=1)
+def miniatura(p, nazwa, bok, jakosc, wytnij=None):
+    """Ścieżka do miniatury. Jej nazwa zależy od treści oryginału, więc gotowej nie robi się drugi raz."""
+    surowe = p.read_bytes()
+    skrot = hashlib.sha1(surowe + repr((bok, jakosc, wytnij)).encode()).hexdigest()[:10]
+    cel = MINI / f"{re.sub(r'[^A-Za-z0-9-]', '-', nazwa)}_{skrot}.jpg"
+    if not cel.is_file():
+        Image, ImageOps = pillow()
+        with Image.open(io.BytesIO(surowe)) as im:
+            im = ImageOps.exif_transpose(im).convert('RGB')
+        if wytnij:
+            im = im.crop(wytnij)
+        im.thumbnail((bok, bok))
+        MINI.mkdir(exist_ok=True)
+        tmp = cel.with_suffix('.tmp')
+        im.save(tmp, 'JPEG', quality=jakosc, optimize=True)
+        os.replace(tmp, cel)
+        nowe_mini.append(cel.name)
+    uzyte_mini.add(cel.name)
+    return 'miniatury/' + cel.name
+
+
+def wklej(x):
+    """Miniatury w środku strony, dla wersji do wysłania: tam nie będzie folderu obok."""
+    return dict(x, **{k: 'data:image/jpeg;base64,' + base64.b64encode((TU / x[k]).read_bytes()).decode() for k in ('img', 'wy') if x.get(k)})
 
 
 # ---------- dane ----------
@@ -228,26 +255,27 @@ for r in T['dokumenty']:
             d['pdf'] = r['PDF'].replace('\\', '/')
         else:
             uwagi.append(f"{r['ID']}: nie ma pliku {r['PDF']}")
-    if not r['Plik'] or not p.is_file():
-        uwagi.append(f"{r['ID']}: nie ma pliku {r['Plik'] or '(pusta kolumna „Plik”)'}")
+    if not r['Plik']:
+        uwagi.append(f"{r['ID']}: pusta kolumna „Plik”")
+    elif not p.is_file():
+        bledy.append(f"{r['ID']}: nie ma pliku {r['Plik']}")
     elif p.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
         uwagi.append(f"{r['ID']}: {p.name} nie pokaże się w przeglądarce. Zrób kopię JPG do kolumny „Plik”, a PDF wpisz w kolumnie „PDF”")
     else:
         try:
-            im = otworz(p)
+            d.update(rozmiar(p), img=miniatura(p, r['ID'], *((640, 80) if 'portret' in t else (480, 80) if 'herb' in t else (1500, 70))))
         except OSError as e:
-            uwagi.append(f"{r['ID']}: nie można otworzyć {p.name} ({e})")
+            bledy.append(f"{r['ID']}: nie można otworzyć {p.name} ({e})")
         else:
-            d.update(rozmiar(im), img=miniatura(im, *((640, 80) if 'portret' in t else (480, 80) if 'herb' in t else (1500, 70))))
             if r['Zaznaczenie']:
                 f = [int(x) for x in re.findall(r'\d+', r['Zaznaczenie'])]
-                if len(f) == 4 and f[0] < f[2] <= im.width and f[1] < f[3] <= im.height:
-                    d['fr'] = [round(v, 5) for v in (f[0] / im.width, f[1] / im.height, f[2] / im.width, f[3] / im.height)]
+                if len(f) == 4 and f[0] < f[2] <= d['W'] and f[1] < f[3] <= d['H']:
+                    d['fr'] = [round(v, 5) for v in (f[0] / d['W'], f[1] / d['H'], f[2] / d['W'], f[3] / d['H'])]
                     if 'prasa' in t:  # gazeta: w Archiwum widać sam wycinek, po kliknięciu całą stronę
-                        d['wy'] = miniatura(im.crop(f), 900, 82)
+                        d['wy'] = miniatura(p, r['ID'] + '-wycinek', 900, 82, tuple(f))
                         d['wr'] = round((f[2] - f[0]) / (f[3] - f[1]), 3)
                 else:
-                    uwagi.append(f"{r['ID']}: „Zaznaczenie” to lewo, góra, prawo, dół w pikselach obrazu {im.width} × {im.height}")
+                    uwagi.append(f"{r['ID']}: „Zaznaczenie” to lewo, góra, prawo, dół w pikselach obrazu {d['W']} × {d['H']}")
     dok.append(d)
 
 zrodla = {r['ID']: [r['Tytuł'], r['Wiarygodność'], r['Link']] for r in T['zrodla']}
@@ -285,16 +313,18 @@ for r in T['wnioski']:
 sprawy = [dict(id=r['ID'], w=r['Waga'], t=r['Rodzaj'], o=sprawdz_osoby(f"sprawy.csv, {r['ID']}", ids(r['ID osób'])), n='', co=r['Co się nie zgadza'],
                dl=r['Dlaczego'], z=r['Co zrobić'], st=r['Status'], de=r['Decyzja']) for r in T['sprawy']]
 
-if bledy:
-    for b in bledy:
-        print('BŁĄD:', b)
-    sys.exit('Drzewa nie zbudowano. Popraw błędy i uruchom skrypt jeszcze raz.')
-
 mfoto = []
 for p in sorted((TU / 'zdjecia' / 'miejsce').glob('*')):
     if p.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp'):
-        im = otworz(p)
-        mfoto.append(dict(n=p.name, pl=p.relative_to(TU).as_posix(), img=miniatura(im, 1000, 75), **rozmiar(im)))
+        try:
+            mfoto.append(dict(n=p.name, pl=p.relative_to(TU).as_posix(), img=miniatura(p, 'miejsce', 1000, 75), **rozmiar(p)))
+        except OSError as e:
+            bledy.append(f'zdjecia/miejsce: nie można otworzyć {p.name} ({e})')
+
+if bledy:
+    for b in bledy:
+        print('BŁĄD:', b)
+    sys.exit('Drzewa nie zbudowano, poprzednia strona została bez zmian. Popraw błędy i uruchom skrypt jeszcze raz.')
 
 TYTUL = UST.get('tytul') or 'Drzewo rodzinne'
 pelne = dict(stan=date.today().strftime('%d.%m.%Y'), start=START, linie=LINIE, miejsce=UST.get('miejsce_rodzinne') or 'Rodzinne miejsce',
@@ -315,10 +345,10 @@ def bez_zyjacych(p):
     uz = {e['d'] for e in pr2}
     do2 = [dict({k: v for k, v in d.items() if k != 'pdf'}, od='', pl='', full=0) for d in p['dok'] if d['o'] and not set(d['o']) & zyje]
     zostaje = {x for o in os2 for x in (o.get('bp'), o.get('dp')) if x} | {z['p'] for z in zw2 if z['p']}
-    return dict(p, osoby=os2, zwiazki=zw2, dok=do2, przypisy=[e for e in pr2 if e['d'] == 'AKT' or e['d'] in zrodla or e['d'] in {d['id'] for d in do2}],
+    return dict(p, osoby=os2, zwiazki=zw2, dok=[wklej(d) for d in do2], przypisy=[e for e in pr2 if e['d'] == 'AKT' or e['d'] in zrodla or e['d'] in {d['id'] for d in do2}],
                 sprawy=[], wnioski=[], zrodla={k: [v[0] if v[2] else 'Źródło opisane w pełnej wersji', '', ''] for k, v in p['zrodla'].items() if k in uz},
                 miejsca=[m for m in p['miejsca'] if m['n'] in zostaje], kronika=[dict(k, k='') for k in p['kronika']],
-                mfoto=[dict(g, pl='', full=0) for g in p['mfoto']])
+                mfoto=[wklej(dict(g, pl='', full=0)) for g in p['mfoto']])
 
 
 szablon = (TU / 'silnik' / 'szablon.html').read_text(encoding='utf-8').replace('{{TYTUL}}', html.escape(TYTUL))
@@ -327,8 +357,14 @@ if UST.get('wersja_bez_zyjacych', '').lower() == 'tak':
     wersje.append(('Drzewo_bez_zyjacych.html', bez_zyjacych(pelne)))
 for nazwa, dane in wersje:
     js = json.dumps(dane, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-    (TU / nazwa).write_text(szablon.replace('/*DANE*/null', js), encoding='utf-8')
+    tmp = TU / (nazwa + '.tmp')  # przerwana budowa nie psuje poprzedniej strony
+    tmp.write_text(szablon.replace('/*DANE*/null', js), encoding='utf-8')
+    os.replace(tmp, TU / nazwa)
     print(f'Gotowe: {nazwa} ({(TU / nazwa).stat().st_size / 1e6:.1f} MB)')
+for p in MINI.glob('*.jpg'):  # w tym folderze są tylko pliki zrobione przez ten skrypt
+    if p.name not in uzyte_mini:
+        p.unlink()
+print(f'Miniatury: {len(uzyte_mini)}, nowe: {len(nowe_mini)}')
 print(f'Osoby: {len(osoby)} | związki: {len(zwiazki)} | dokumenty i zdjęcia: {len(dok)} | przypisy: {len(przypisy)}')
 for u in uwagi:
     print('UWAGA:', u)

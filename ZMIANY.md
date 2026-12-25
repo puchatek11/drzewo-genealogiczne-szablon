@@ -1,0 +1,30 @@
+# Zmiany
+
+Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
+
+## 1.1 (25.12.2026)
+
+- **Szybsza strona przy dużej liczbie skanów.** Miniatury leżą teraz w folderze `miniatury`, a nie w środku `Drzewo.html`. Strona wczytuje tylko te, które właśnie pokazuje.
+- **Szybsze budowanie.** `buduj.py` robi miniatury tylko z nowych i zmienionych plików.
+- **Bezpieczniejsze budowanie.** Gdy brakuje skanu albo plik jest uszkodzony, skrypt staje i mówi, którego. Poprzednia strona zostaje bez zmian.
+- Kronika nie skacze przy przewijaniu, bo miejsce na zdjęcia jest zarezerwowane od razu.
+- Nowy opis, nowe zrzuty ekranu i ten rejestr zmian.
+
+**Uwaga:** `Drzewo.html` działa teraz razem z folderem, w którym leży. Do wysłania komuś jednego pliku służy `Drzewo_bez_zyjacych.html`, który nadal ma miniatury w środku.
+
+## 1.0 (25.12.2026)
+
+- Pokrewieństwo liczone zawsze względem osoby w centrum.
+- Standard dowodu (Genealogical Proof Standard) w instrukcji dla AI i zespół agentów.
+- Nowa mapa z granicami od 1770 roku i trzema stylami, oznaczanie nowych osób.
+
+## Wcześniej (23.12.2026)
+
+- Grafitowy wygląd, rzeka pokoleń, gwiazdozbiór 3D, strona główna, kronika i mapa z suwakiem lat.
+- Pierwsza wersja szablonu z przykładową rodziną Brzozowskich.
+
+## Jak przejść na nowszą wersję
+
+1. Zrób kopię całego folderu ze swoim drzewem.
+2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, folder `silnik` i `INSTRUKCJA_DLA_AI.md`. Tabele, skany i zdjęcia zostają Twoje.
+3. Uruchom `python buduj.py`.
