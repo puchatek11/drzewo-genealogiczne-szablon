@@ -13,7 +13,7 @@ Strona z drzewem rodziny, którą robisz razem ze swoim AI: wachlarz przodków, 
 
 - **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń (życie każdego przodka jako wstęga), gwiazdozbiór wszystkich osób w 3D i lista.
 - **Pokrewieństwo względem dowolnej osoby:** dla Ciebie to dziadek, a dla Twojego ojca teść. Strona wylicza to sama.
-- **Mapa z suwakiem lat:** wędrówki rodziny na tle zaborów, II RP i dzisiejszych granic.
+- **Mapa z suwakiem lat:** wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z podziałem na zabory i okupację. Trzy style: polityczny, fizyczny i sztabowy.
 - **Archiwum:** skany z zaznaczonym wpisem i odczytem, a przy każdym fakcie jego źródło.
 - **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
 
@@ -78,5 +78,5 @@ AI w chmurze widzi to, co mu dasz.
 ## Licencja
 
 Szablon jest na licencji MIT (plik `LICENSE`): możesz go używać, przerabiać i przekazywać dalej.
-Wyjątkami są mapa i czcionka. Dane mapy (`silnik/mapa.json`): © OpenStreetMap (licencja ODbL) i OpenHistoricalMap. Zostaw ten podpis na mapie.
+Wyjątkami są mapa i czcionka. Dane mapy (`silnik/mapa.json`): © OpenStreetMap (licencja ODbL), OpenHistoricalMap, Natural Earth (domena publiczna) i rzeźba terenu z Mapzen Terrain Tiles. Zostaw ten podpis na mapie.
 Czcionka Hanken Grotesk, wbudowana w stronę, jest na licencji SIL Open Font License 1.1 (plik `silnik/OFL.txt`).

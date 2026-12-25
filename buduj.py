@@ -154,7 +154,8 @@ for r in T['osoby']:
         id=r['ID'], n=f"{r['Imiona'] or '(imię nieznane)'} {r['Nazwisko rodowe'] or '(nazwisko nieznane)'}", v=r['Inne formy nazwiska'], h=r['Herb'],
         m=r['Nazwisko po mężu'], s=r['Płeć'], b=r['Data ur.'], by=rok(r['Data ur.']), bp=r['Miejsce ur.'], d=r['Data zgonu'], dy=rok(r['Data zgonu']),
         dp=r['Miejsce zgonu'], g=r['Pochówek'], j=r['Zawód'], f=r['ID ojca'], mo=r['ID matki'], l=linia, k=r['Pokrewieństwo'], a=r['Żyje'] or 'nieznane',
-        st=r['Status'], sb=r['Podstawa statusu'], src=ids(r['ID źródeł']), u=r['Uwagi']))
+        st=r['Status'], sb=r['Podstawa statusu'], src=ids(r['ID źródeł']), u=r['Uwagi'],
+        **({'dd': r['Dopisano']} if re.fullmatch(r'\d\d\.\d\d\.\d{4}', r.get('Dopisano', '')) else {})))  # kolumna nieobowiązkowa
 OS = {o['id']: o for o in osoby}
 if not osoby and not bledy:
     bledy.append('osoby.csv jest puste: dodaj przynajmniej jedną osobę')

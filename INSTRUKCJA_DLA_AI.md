@@ -60,6 +60,7 @@ Jeśli nie możesz uruchomić Pythona, oddaj właścicielowi gotowe pliki CSV i 
 | Podstawa statusu | krótko, skąd status, np. `skan aktu urodzenia` |
 | ID źródeł | źródła ogólne osoby z `zrodla.csv` |
 | Uwagi | dowolny tekst |
+| Dopisano | nieobowiązkowa: dzień dopisania osoby do drzewa, `DD.MM.RRRR`. W ustawieniach strony można oznaczyć ramką osoby dopisane w wybranym okresie |
 
 ### zwiazki.csv
 
@@ -190,4 +191,4 @@ Jeśli umiesz korzystać ze skilli (Claude Code), dokładniejsze wskazówki ma [
 
 ## Zmiany wyglądu
 
-Wszystko jest w `silnik/szablon.html`: na górze style, niżej kod podzielony komentarzami (`// ---------- wachlarz`, `drzewo`, `oś czasu`, `mapa`…). Kolory rodów to `--r1` do `--r8` w `:root`. Każdy ma dwie wartości, `light-dark(na jasnym tle, na ciemnym)`, a `--r1-n` do `--r8-n` to kolor napisu na nim. Domyślne tło jest ciemne; jasne włącza się w Ustawieniach strony. Wydarzenia na osi czasu są w tablicy `EV`. `buduj.py` wstawia dane w miejsce `/*DANE*/null`, a tytuł w miejsce `{{TYTUL}}`: tych znaczników nie usuwaj. Mapa (`silnik/mapa.json`) obejmuje Polskę w dawnych i dzisiejszych granicach; dalsze miejsca trafiają na listę „Poza mapą”.
+Wszystko jest w `silnik/szablon.html`: na górze style, niżej kod podzielony komentarzami (`// ---------- wachlarz`, `drzewo`, `oś czasu`, `mapa`…). Kolory rodów to `--r1` do `--r8` w `:root`. Każdy ma dwie wartości, `light-dark(na jasnym tle, na ciemnym)`, a `--r1-n` do `--r8-n` to kolor napisu na nim. Domyślne tło jest ciemne; jasne włącza się w Ustawieniach strony. Wydarzenia na osi czasu są w tablicy `EV`. `buduj.py` wstawia dane w miejsce `/*DANE*/null`, a tytuł w miejsce `{{TYTUL}}`: tych znaczników nie usuwaj. Mapa (`silnik/mapa.json`) obejmuje prostokąt 13–34°E i 47–58°N z granicami od 1770 roku i rzeźbą terenu; epoki są w tablicy `OKR`; dalsze miejsca trafiają na listę „Poza mapą”.
