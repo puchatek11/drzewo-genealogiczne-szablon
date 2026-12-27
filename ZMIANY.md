@@ -2,6 +2,12 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.3 (27.12.2026)
+
+- **Pełny widok** w drzewie klasycznym: wszystkie osoby naraz, pokolenie pod pokoleniem. Mąż stoi na lewo od żony, a jego rodzina na lewo od jej rodziny, o ile rody nie są spokrewnione z obu stron.
+- **Linia powiązania:** droga od osoby w centrum do dowolnej innej osoby.
+- Jeden pasek u góry: przełącznik widoku i pole „w centrum”. Reszta opcji jest w Ustawieniach.
+
 ## 1.2 (25.12.2026)
 
 - Przykładowa rodzina ma 140 osób zamiast 40 i mieszka w całej Polsce, więc lepiej widać, co strona potrafi.
