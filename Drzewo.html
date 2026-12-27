@@ -213,6 +213,8 @@ header{position:relative;z-index:20;background:var(--pan);padding-block:8px}
 #wcl{display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap;cursor:pointer}#wcl input{width:20px;height:20px;margin:0;accent-color:var(--acc)}#wcr{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}#cog i{font-style:normal}
 #opc{display:grid;gap:10px;margin:0 0 18px}#opc label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0}#opc select{min-width:190px}#set h3{margin:0 0 8px}
 @media(max-width:1660px){#nb .g>button b,#cog span,#wcr span{display:none}#wcr{max-width:150px}}@media(min-width:1280px){header{flex-wrap:nowrap}#nb{flex:1 0 auto;flex-wrap:nowrap}.find{min-width:110px}#wid,#wcl,#cog{flex:none}}
+/* przyciski widoku Klasyczne: na węższym ekranie ciaśniej, a gdy i tak się nie mieszczą, w drugim wierszu */
+@media(max-width:1660px){header:has([data-tw]){flex-wrap:wrap;column-gap:10px}header:has([data-tw]) .find{flex:1 1 110px;max-width:190px}#wid [data-tw]{padding:4px 7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#nb .pop{transition:none}}
 </style></head><body>
 <header><nav id="nav" aria-label="Widoki"></nav>
@@ -294,7 +296,7 @@ const col=p=>(naGal()?KG[galezie(S.c).k.get(p.id)]:COL[p.l])||'var(--wsp)',nak=p
 const pokol=od=>{const g=new Map([[od,0]]);let q=[od];while(q.length){const n=[];for(const i of q)for(const k of P.get(i).par)if(!g.has(k)){g.set(k,g.get(i)+1);n.push(k)}q=n}return g},gen=pokol(ROOT);
 // S.c = osoba w centrum: wspólna dla wszystkich widoków i zapamiętana; S.id = osoba na karcie; S.rod = chwilowy podgląd całej rodziny w widoku Klasyczne
 const CEN=P.has(store('drzewo-centrum'))?store('drzewo-centrum'):ROOT;
-const S={v:'home',rg:5,ry:1914,id:CEN,c:CEN,rod:null,tw:'',lb:null,rings:5,mode:store('drzewo-kolor')=='l'?'l':'g',ak:'dok',al:'all',aq:'',up:3,down:2,tl:LN[0]||'all',kl:'all',ow:'all',os:'w',pl:null,zt:'skany',mb:'auto',ml:'all',my:null,mw:true,jo:null,mp:null,gf:'all',gl:'all',wf:'all'};
+const S={v:'home',rg:5,ry:1914,id:CEN,c:CEN,rod:null,tw:'',lr:'fff',lb:null,rings:5,mode:store('drzewo-kolor')=='l'?'l':'g',ak:'dok',al:'all',aq:'',up:3,down:2,tl:LN[0]||'all',kl:'all',ow:'all',os:'w',pl:null,zt:'skany',mb:'auto',ml:'all',my:null,mw:true,jo:null,mp:null,gf:'all',gl:'all',wf:'all'};
 // ---------- nowe osoby: kto został dopisany do drzewa w wybranym okresie (Ustawienia) ----------
 const NWD=[...P.values()].filter(p=>p.dd),NW={on:store('drzewo-nowe')=='1',ok:store('drzewo-nowe-okres')||'7',a:store('drzewo-nowe-od')||'',b:store('drzewo-nowe-do')||''},NWO=[['1','dzisiaj'],['7','ostatnie 7 dni'],['30','ostatnie 30 dni'],['all','od początku prac'],['daty','wybrane daty']];
 const obr=t=>t.split(/[.-]/).reverse(),iso=t=>obr(t).join('-'),pld=t=>obr(t).join('.'),dni=n=>{const d=new Date();d.setDate(d.getDate()-n);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
@@ -431,9 +433,9 @@ function card(p,x,y,main){const t=p.av&&!S.ob?48:0,mx=t?12:17,wn=p.n.split(' '),
  <text x="${t+18}" y="${w1?25:35}" font-size="15.5" font-weight="600" fill="${fl}">${w1?`${esc(w1)}<tspan x="${t+18}" dy="19">${esc(w2)}</tspan>`:esc(w2)}</text><text x="${t+18}" y="${w1?65:57}" font-size="14.5" fill="${p.id==S.c?nc:'var(--mut)'}">${esc(p.x?'':(rokU(p)||'?')+' – '+(rokZ(p)||(p.alive?'':'?')))}</text>${hid?`<circle cx="${CW-12}" cy="${CH-12}" r="4" fill="${p.id==S.c?nc:kc}"/>`:''}</g>`}
 // rodzeństwo przyrodnie: oboje mają znanych obojga rodziców, a wspólne jest tylko jedno z nich
 const przyr=(a,b)=>a.par.length==2&&b.par.length==2&&a.par.filter(i=>b.par.includes(i)).length==1;
-// S.tw = który z trzech widoków drzewa klasycznego: '' najbliżsi, lin linia powiązania, pel wszyscy
-const twP=(x='')=>`<div class="rdy" role="group" aria-label="Co pokazać w drzewie">${[['','Najbliżsi'],['lin','Linia powiązania'],['pel','Pełny widok']].map(([k,n])=>`<button data-tw="${k}" aria-pressed="${k==S.tw}">${n}</button>`).join('')}</div>${x}`;
-function tree(){if(S.tw)return S.tw=='pel'?pelny():linia();const RD=S.rod&&P.has(S.rod)?S.rod:null,CE=RD||S.c,UP=RD?0:S.up,DN=RD?20:S.down,c=P.get(CE);let cards='',ln='';const box=[0,0,0,0],put=(p,x,y,m={})=>{cards+=card(p,x,y,m);box[0]=Math.min(box[0],x-CW/2);box[2]=Math.max(box[2],x+CW/2);box[1]=Math.min(box[1],y);box[3]=Math.max(box[3],y+CH)};
+// S.tw = który widok drzewa klasycznego: '' najbliżsi, lin linia powiązania, rod linia rodu, pel wszyscy
+const twP=(x='')=>`<div class="rdy" role="group" aria-label="Co pokazać w drzewie">${[['','Najbliżsi'],['lin','Linia powiązania'],['rod','Linia rodu'],['pel','Pełny widok']].map(([k,n])=>`<button data-tw="${k}" aria-pressed="${k==S.tw}">${n}</button>`).join('')}</div>${x}`;
+function tree(){if(S.tw)return S.tw=='pel'?pelny():S.tw=='lin'?linia():poLinii();const RD=S.rod&&P.has(S.rod)?S.rod:null,CE=RD||S.c,UP=RD?0:S.up,DN=RD?20:S.down,c=P.get(CE);let cards='',ln='';const box=[0,0,0,0],put=(p,x,y,m={})=>{cards+=card(p,x,y,m);box[0]=Math.min(box[0],x-CW/2);box[2]=Math.max(box[2],x+CW/2);box[1]=Math.min(box[1],y);box[3]=Math.max(box[3],y+CH)};
  let nl='';const L=(d,q)=>q?nl+=`<path d="${d}" fill="none" stroke="var(--no)" stroke-width="3" stroke-dasharray="8 5"/>`:ln+=`<path d="${d}" fill="none" stroke="var(--mut)" stroke-width="1.6"/>`;
  const D2=d=>ln+=`<path d="${d}" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="3 5"/>`;let prz=0;
  const seen=new Set(),rs=(a,b)=>{const z=D.zwiazki.find(z=>z.h==a&&z.w==b||z.w==a&&z.h==b);return z?.d?dkey(z.d):Math.min(9999,...P.get(a).ch.filter(k=>P.get(k).par.includes(b)).map(k=>P.get(k).B??9999))};
@@ -522,11 +524,32 @@ function pelny(){const{U,um,of,FM,R,L}=pelUklad(),KY=CH+8,Y=new Map(),RH=new Map
  pasek(twP(),wybK());
  const e=$('svg.pz'),q=e.getBoundingClientRect(),bh=box[3]+120,gm=podP(bh),s=xy.get(S.pf),z=1.6;pz(e,[box[0]-60,-gm,box[2]-box[0]+120,bh+gm],s&&[s[0]-q.width*z/2,s[1]+CH/2-q.height*z/2,q.width*z,q.height*z])}
 
+// pokrewieństwo pod kartą, w najwyżej dwóch wierszach
+const podpis=(id,x,y,gl)=>{const W=['',''],T=rel(id).split(' ');let n=0;for(const t of T){if(!n&&W[0]&&(W[0]+' '+t).length>23)n=1;W[n]+=(W[n]?' ':'')+t}if(W[1].length>24)W[1]=W[1].slice(0,23)+'…';
+ return W.map((t,i)=>t?`<text x="${x}" y="${y+CH+18+i*17}" font-size="14.5" text-anchor="middle" fill="var(${gl?'--ink':'--mut'})"${gl?' font-weight="600"':''}>${esc(t)}</text>`:'').join('')};
+
+// ---------- linia rodu: od osoby w centrum do wybranego pradziadka, a dalej w górę po ojcach; obok stoi drugi rodzic, ojciec zawsze z lewej ----------
+// S.lr = droga do pradziadka (f = ojciec, m = matka): fff to linia po mieczu; k = po kądzieli, czyli same matki
+const DRP=['fff','ffm','fmf','fmm','mff','mfm','mmf','mmm'],
+ rody=()=>{const l=DRP.map(d=>[d,P.get([...d].reduce((i,k)=>P.get(i)?.[k=='f'?'f':'mo'],S.c))]).filter(r=>r[1]),n=l.map(r=>r[1].l),u=new Set(n).size==n.length&&!n.includes('Wspólna');return l.map(([d,p])=>[d,u?p.l:p.n,p])},
+ wybR=()=>S.lr=='k'?'k':rody().some(r=>r[0]==S.lr)?S.lr:'fff',
+ naTytul=()=>{const w=wybR(),r=rody().find(r=>r[0]==w);return w=='k'?'Linia po kądzieli: '+P.get(S.c).n:r?(r[1]==r[2].n?'Linia przez: ':'Linia rodu: ')+r[1]:'Linia po mieczu: '+P.get(S.c).n};
+function poLinii(){const w=wybR(),R=rody(),c=P.get(S.c),SX=CW+56,LH=44,WY=CH+LH+48,was=new Set([S.c]);let k='',ln='',nl='',p=c,y=0,n=1,a=0,b=0;
+ const put=(id,x,y)=>k+=card(P.get(id),x,y,{kids:1,par:1})+podpis(id,x,y);put(S.c,0,0);
+ for(;;n++){const M=w!='k'&&w[n-1]!='m',g=P.get(M?p.f:p.mo),o=P.get(M?p.mo:p.f),X=M?SX:-SX;if(!g||was.has(g.id))break;was.add(g.id);y-=WY;put(g.id,0,y);
+  const d=o?`M0 ${y+CH/2}H${X}M${X/2} ${y+CH/2}V${y+WY-22}H0V${y+WY}`:`M0 ${y+CH+LH}V${y+WY}`;if(o){a=Math.min(a,X);b=Math.max(b,X);put(o.id,X,y)}
+  if(p.nop)nl+=`<path d="${d}" fill="none" stroke="var(--no)" stroke-width="3" stroke-dasharray="8 5"/>`;else ln+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;p=g}
+ const o1=([d,r,q])=>`<option value="${d}"${d==w?' selected':''}>${esc(r==q.n?r:r+': '+q.n)}${d=='fff'?' (po mieczu)':''}</option>`,gr=(t,l)=>l.length?`<optgroup label="${t}">${l.map(o1).join('')}</optgroup>`:'',poks=ile(n,'pokolenie','pokolenia','pokoleń'),pr=R.find(r=>r[0]==w)?.[2];
+ S.op={op:w=='k'||!pr?poks:`${c.n}, przez: ${pr.n} (${rel(pr.id)}), ${poks}`};
+ $('#view').innerHTML=`<svg class="pz" role="img" aria-label="${esc(naTytul())}">${ln}${nl}${k}</svg><div class="bar" style="width:auto;background:none"><label>Linia przez <select id="lrs">${R.some(r=>r[0]=='fff')?'':`<option value="fff"${w=='fff'?' selected':''}>po mieczu (sami ojcowie)</option>`}${gr('Pradziadkowie po ojcu',R.filter(r=>r[0][0]=='f'))}${gr('Pradziadkowie po matce',R.filter(r=>r[0][0]=='m'))}<optgroup label="Same matki"><option value="k"${w=='k'?' selected':''}>po kądzieli</option></optgroup></select></label></div><div class="key"><span>${poks}. Ostatnia znana osoba w linii: ${esc(p.n)}</span>${legK()}${nl?WL:''}${k.includes('stroke-dasharray')?'<span><i class="ram"></i>pokrewieństwo wątpliwe</span>':''}${nwK()}</div>${ZE}`;
+ pasek(twP(),wybK());$('#lrs').onchange=e=>{S.lr=e.target.value;draw();zapisz();$('#lrs').focus()};
+ const e=$('svg.pz'),q=e.getBoundingClientRect(),x0=a-CW/2-30,bw=b-a+CW+60,bh=CH+LH-y+50,gm=podP(bh),f=Math.max(1,.75/Math.max(bw/q.width,(bh+gm)/q.height)),W=bw*f,H=(bh+gm)*f;
+ pz(e,[x0-(W-bw)/2,y-gm-(H-bh-gm)/2,W,H])}
+
 // ---------- linia powiązania: droga od osoby w centrum (S.c) do drugiej wybranej osoby (S.lb) ----------
 // każda kolumna idzie w jedną stronę: w górę do wspólnych przodków, a w następnej w dół; małżeństwo też zaczyna nową kolumnę
 function linia(){const A=P.get(S.c),B=S.lb!=S.c?P.get(S.lb):null,w=B?kroki(S.c,S.lb):[[S.c]],SZ=CW+56,LH=44,WY=CH+LH+48,box=[0,0,0,0],wsp=[];let k='',ln='',c=0,y=0;
- const L=d=>ln+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3"/>`,put=(id,x,y)=>{const W=['',''],T=rel(id).split(' ');let n=0;for(const t of T){if(!n&&W[0]&&(W[0]+' '+t).length>23)n=1;W[n]+=(W[n]?' ':'')+t}if(W[1].length>24)W[1]=W[1].slice(0,23)+'…';
-  k+=card(P.get(id),x,y,{kids:1,par:1})+W.map((t,i)=>t?`<text x="${x}" y="${y+CH+18+i*17}" font-size="14.5" text-anchor="middle" fill="var(${id==S.lb?'--ink':'--mut'})"${id==S.lb?' font-weight="600"':''}>${esc(t)}</text>`:'').join('');
+ const L=d=>ln+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3"/>`,put=(id,x,y)=>{k+=card(P.get(id),x,y,{kids:1,par:1})+podpis(id,x,y,id==S.lb);
   box[0]=Math.min(box[0],x-CW/2);box[2]=Math.max(box[2],x+CW/2);box[1]=Math.min(box[1],y);box[3]=Math.max(box[3],y+CH+LH)};
  put(S.c,0,0);if(!w)put(S.lb,SZ*2,0);
  for(let i=1;i<w?.length;i++){const[id,t]=w[i],x=c*SZ;
@@ -1164,7 +1187,7 @@ function strona(o,x){const[,a,b]=ROZ[x.f],[W,H]=x.u=='h'?[b,a]:[a,b],k=1000/Math
  const ff=[...document.styleSheets].flatMap(q=>[...q.cssRules]).filter(r=>r instanceof CSSFontFaceRule).map(r=>r.cssText).join('');
  return{W,H,src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${w} ${h}" font-family="'Hanken Grotesk','Segoe UI',sans-serif"><style>${ff}</style><rect width="${w}" height="${h}" fill="${o.bg}"/>${new XMLSerializer().serializeToString(c)}${e}</svg>`)}}
 let EX;
-function eksport(){const j=document.documentElement.classList.contains('jasny');EX=zdejmij(j);EX.j=j;$('#ext').value=S.v=='tree'&&S.tw=='lin'?'':P.get(S.c).n;$('#exo').value=EX.box[2]>EX.box[3]*1.15?'h':'v';$('#exb').value=j?'1':'0';$('#exz').hidden=HIDE||![...EX.svg.querySelectorAll('[data-p]')].some(e=>LIV.has(e.dataset.p));$('#exs').textContent='Zapisz PNG';podgl();$('#exp').showModal()}
+function eksport(){const j=document.documentElement.classList.contains('jasny');EX=zdejmij(j);EX.j=j;$('#ext').value=S.v=='tree'&&S.tw=='lin'?'':S.v=='tree'&&S.tw=='rod'?naTytul():P.get(S.c).n;$('#exo').value=EX.box[2]>EX.box[3]*1.15?'h':'v';$('#exb').value=j?'1':'0';$('#exz').hidden=HIDE||![...EX.svg.querySelectorAll('[data-p]')].some(e=>LIV.has(e.dataset.p));$('#exs').textContent='Zapisz PNG';podgl();$('#exp').showModal()}
 const exo=()=>({t:$('#ext').value.trim(),f:$('#exf').value,u:$('#exo').value,r:$('#exr').value,l:$('#exl').checked}),podgl=()=>{const j=$('#exb').value=='1';if(j!=EX.j){EX=zdejmij(j);EX.j=j}$('#exo').disabled=$('#exf').value=='kw';$('#exi').src=strona(EX,exo()).src};
 $('#exp').oninput=podgl;$('#exx').onclick=()=>$('#exp').close();
 $('#exs').onclick=async()=>{const b=$('#exs'),x=exo();b.disabled=true;b.textContent='Zapisuję…';
@@ -1176,12 +1199,12 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ex]'))eksport()
 // widoki, które otwierają się bez karty osoby
 const BOK=['home','oso','rze','gwi','sta','kro','time','map','place','src','siec','iss','odk','roz','nie','gal','gap','req'];
 // „Wstecz” i „Dalej”: każde przejście to wpis w historii; przed kliknięciem zapisuje się miejsce, w którym byłeś
-const wpisH=()=>({v:S.v,c:S.c,rod:S.rod,tw:S.tw,lb:S.lb,id:S.id,k:!$('#side').hidden,y:$('#view').scrollTop,z:$('svg.pz')&&vb?[...vb]:null,jo:S.jo,mp:S.mp,my:S.my,ml:S.ml,pl:S.pl,up:S.up,down:S.down});
+const wpisH=()=>({v:S.v,c:S.c,rod:S.rod,tw:S.tw,lr:S.lr,lb:S.lb,id:S.id,k:!$('#side').hidden,y:$('#view').scrollTop,z:$('svg.pz')&&vb?[...vb]:null,jo:S.jo,mp:S.mp,my:S.my,ml:S.ml,pl:S.pl,up:S.up,down:S.down});
 const pamiec=()=>history.replaceState({...wpisH(),dlg:history.state?.dlg},'');
-const zapisz=()=>{const h='#'+S.v+'/'+S.c+'/'+S.id+(S.v!='tree'?'':S.tw=='pel'?'/pelny':S.tw=='lin'?'/linia/'+(S.lb||''):S.rod?'/'+S.rod:'');if(h!=location.hash)history[history.state?.dlg?'replaceState':'pushState'](wpisH(),'',h);else history.state?.dlg||pamiec()};
-const zHasha=()=>{const h=location.hash.slice(1).split('/');S.v=VS.some(g=>g.slice(1).some(x=>x[0]==h[0]))?h[0]:'home';if(P.has(h[1]))S.c=h[1];if(P.has(h[2]))S.id=h[2];S.tw=S.v!='tree'?'':{pelny:'pel',linia:'lin'}[h[3]]||'';S.rod=P.has(h[3])?h[3]:null;if(S.tw=='lin')S.lb=P.has(h[4])?h[4]:null};
+const zapisz=()=>{const h='#'+S.v+'/'+S.c+'/'+S.id+(S.v!='tree'?'':S.tw=='pel'?'/pelny':S.tw=='rod'?'/rod/'+S.lr:S.tw=='lin'?'/linia/'+(S.lb||''):S.rod?'/'+S.rod:'');if(h!=location.hash)history[history.state?.dlg?'replaceState':'pushState'](wpisH(),'',h);else history.state?.dlg||pamiec()};
+const zHasha=()=>{const h=location.hash.slice(1).split('/');S.v=VS.some(g=>g.slice(1).some(x=>x[0]==h[0]))?h[0]:'home';if(P.has(h[1]))S.c=h[1];if(P.has(h[2]))S.id=h[2];S.tw=S.v!='tree'?'':{pelny:'pel',linia:'lin',rod:'rod'}[h[3]]||'';S.rod=P.has(h[3])?h[3]:null;if(S.tw=='lin')S.lb=P.has(h[4])?h[4]:null;if(S.tw=='rod'&&[...DRP,'k'].includes(h[4]))S.lr=h[4]};
 let cicho=false;
-addEventListener('popstate',e=>{if(cicho){cicho=false;return}if($('#dlg').open){$('#dlg').close();return}const s=e.state;if(s?.v){for(const k of['v','c','rod','tw','lb','id','jo','mp','my','ml','pl','up','down'])if(!['c','rod','lb','id','jo'].includes(k)||s[k]==null||P.has(s[k]))S[k]=s[k];if(s.dlg)history.replaceState({...s,dlg:0},'')}else zHasha();
+addEventListener('popstate',e=>{if(cicho){cicho=false;return}if($('#dlg').open){$('#dlg').close();return}const s=e.state;if(s?.v){for(const k of['v','c','rod','tw','lr','lb','id','jo','mp','my','ml','pl','up','down'])if(!['c','rod','lb','id','jo'].includes(k)||s[k]==null||P.has(s[k]))S[k]=s[k];if(s.dlg)history.replaceState({...s,dlg:0},'')}else zHasha();
  if(s?.z)vb=s.z;draw(!!s?.z);side();$('#side').hidden=s?.v?!s.k:BOK.includes(S.v);if(s?.z)S.onv?.();$('#view').scrollTop=s?.y||0;pamiec()});
 document.addEventListener('click',pamiec,true);
 const go=()=>{$('#side').hidden=false;draw();side();zapisz()};

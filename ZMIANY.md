@@ -2,6 +2,11 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.4 (27.12.2026)
+
+- **Linia rodu** w drzewie klasycznym: od osoby w centrum przez wybranego pradziadka w górę, po ojcach. Obok stoi drugi rodzic, a pod kartą pokrewieństwo. Można też wybrać linię po kądzieli, czyli same matki.
+- Na węższym ekranie przyciski widoków przechodzą do drugiego wiersza.
+
 ## 1.3 (27.12.2026)
 
 - **Pełny widok** w drzewie klasycznym: wszystkie osoby naraz, pokolenie pod pokoleniem. Mąż stoi na lewo od żony, a jego rodzina na lewo od jej rodziny, o ile rody nie są spokrewnione z obu stron.

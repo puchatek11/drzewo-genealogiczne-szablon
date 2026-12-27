@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.2-a8ccf0" alt="wersja 1.2">
+  <img src="https://img.shields.io/badge/wersja-1.4-a8ccf0" alt="wersja 1.4">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
   <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
   <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
