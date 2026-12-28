@@ -2,6 +2,14 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.5 (28.12.2026)
+
+- **Telefon i tablet:** menu pod przyciskiem, układ na wąski ekran, powiększanie skanów i gwiazdozbioru dwoma palcami.
+- **Siatka życia:** każde życie to ukośna kreska, w poziomie rok, w pionie wiek.
+- **Łańcuch żyć:** jak najmniej przodków, których życia zachodzą na siebie, od osoby w centrum wstecz.
+- **Rzeka pokoleń:** kliknięcie przodka pokazuje też jego rodzeństwo.
+- **Wojsko** na karcie osoby: służba, stopień, jednostka, niewola i odznaczenia z baretkami. Nazwy faktów są w `INSTRUKCJA_DLA_AI.md`.
+
 ## 1.4 (27.12.2026)
 
 - **Linia rodu** w drzewie klasycznym: od osoby w centrum przez wybranego pradziadka w górę, po ojcach. Obok stoi drugi rodzic, a pod kartą pokrewieństwo. Można też wybrać linię po kądzieli, czyli same matki.

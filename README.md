@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.4-a8ccf0" alt="wersja 1.4">
+  <img src="https://img.shields.io/badge/wersja-1.5-a8ccf0" alt="wersja 1.5">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
   <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
   <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
@@ -55,6 +55,8 @@ Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
 
 - **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń, gwiazdozbiór wszystkich osób w 3D i lista.
 - **Pokrewieństwo względem dowolnej osoby:** dla Ciebie to dziadek, a dla Twojego ojca teść. Strona wylicza to sama.
+- **Czas:** paski życia, siatka życia (rok i wiek na jednym rysunku) i łańcuch żyć, czyli jak niewielu przodków dzieli Cię od dawnych czasów.
+- **Telefon:** strona dopasowuje się do małego ekranu i dotyku.
 - **Archiwum:** metryki, prasa, nagrobki i portrety z odczytami i wyszukiwarką.
 - **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
 - **Wnioski oddzielone od faktów:** gdy połączenie dwóch osób to Twój wniosek, a nie zapis w akcie, widać to na karcie.
