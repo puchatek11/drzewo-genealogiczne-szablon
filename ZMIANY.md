@@ -2,6 +2,17 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.6 (29.12.2026)
+
+- **Ikonki przy osobach:** wojsko, odznaczenia, okupacja, zawód, bliźnięta, dożyli 90 lat i inne. Strona dobiera je sama z przypisów i dat, a w Ustawieniach można je wyłączyć.
+- **Wyróżnij:** wybierasz grupę, na przykład rzemieślników, a reszta drzewa przygasa. Działa w wachlarzu, widoku klasycznym, słojach i gwiazdozbiorze.
+- **Historia osoby:** dłuższa opowieść na karcie, z pliku w nowym folderze `historie`.
+- **Zapisz PDF:** karta osoby jako jedna strona A4.
+- **Herby** po ojcu, z rysunkiem tarczy, i odznaczenia cywilne z baretkami.
+- Szybszy gwiazdozbiór i szybsze długie listy.
+
+Nowe nazwy faktów są w `INSTRUKCJA_DLA_AI.md`.
+
 ## 1.5 (28.12.2026)
 
 - **Telefon i tablet:** menu pod przyciskiem, układ na wąski ekran, powiększanie skanów i gwiazdozbioru dwoma palcami.
@@ -51,5 +62,5 @@ Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na no
 ## Jak przejść na nowszą wersję
 
 1. Zrób kopię całego folderu ze swoim drzewem.
-2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, folder `silnik` i `INSTRUKCJA_DLA_AI.md`. Tabele, skany i zdjęcia zostają Twoje.
+2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, folder `silnik` i `INSTRUKCJA_DLA_AI.md`. Tabele, historie, skany i zdjęcia zostają Twoje.
 3. Uruchom `python buduj.py`.

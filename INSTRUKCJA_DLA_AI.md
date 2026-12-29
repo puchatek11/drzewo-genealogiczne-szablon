@@ -111,13 +111,19 @@ Jeśli nie możesz uruchomić Pythona, oddaj właścicielowi gotowe pliki CSV i 
 
 - `ID`: osoba, a dla ślubu związek `Z-…`.
 - `Fakt`: `urodzenie`, `ślub`, `zgon`, `pochówek`, `rodzice`, `zawód`, `imię`, `nazwisko po mężu`, `tożsamość`. Inny fakt, np. `emigracja`, trafi na oś życia z datą z początku opisu (`1930: wyjechał…`) albo z dokumentu.
-- Fakty wojskowe mają na karcie osobną sekcję „Wojsko”: `służba wojskowa`, `stopień`, `jednostka`, `rany`, `niewola`, `śmierć w wojsku`, `odznaczenie`. Gdy nie ma pewności, że dokument wojskowy mówi o tej osobie, dodaj `tożsamość w wojsku`. Opis odznaczenia zacznij od pełnej nazwy, np. `Krzyż Walecznych`; pięć odznaczeń z tablicy `BAR` w `silnik/szablon.html` ma rysunek baretki.
+- Fakty wojskowe mają na karcie osobną sekcję „Wojsko”: `służba wojskowa`, `stopień`, `jednostka`, `rany`, `niewola`, `śmierć w wojsku`, `odznaczenie`. Gdy nie ma pewności, że dokument wojskowy mówi o tej osobie, dodaj `tożsamość w wojsku`. Opis odznaczenia zacznij od pełnej nazwy, np. `Krzyż Walecznych`; odznaczenia z tablicy `BAR` w `silnik/szablon.html` mają rysunek baretki. Odznaczenia cywilne to osobny fakt `odznaczenie cywilne`, a ich baretki są w tablicy `BAC`.
+- Ikonki przy osobach strona dobiera sama z przypisów i dat. Zawód rozpoznaje po słowach w opisie faktu `zawód` (rolnik, młynarz, kowal, robotnik, nauczyciel…). Pozostałe fakty, które dają ikonkę: `stan szlachecki`, `majątek`, `aresztowanie` (z rokiem 1939–1945 w opisie), `obóz w czasie wojny`, `wysiedlenie`, `praca przymusowa`. Gdy nie ma przypisu z oceną `potwierdza`, ikonka jest oznaczona jako niepewna.
+- `herb`: opis zacznij od nazwy, np. `Jastrzębiec: …`. Herb przechodzi na dzieci po ojcu. Rysunki mają herby z tablicy `HER` w `silnik/szablon.html`, inny trzeba tam dopisać. Samo nazwisko takie jak u szlachty nie jest dowodem na herb.
 - `Dowód`: `ZDJ-…`, `S-…` albo `AKT`, gdy znany jest tylko numer aktu i nie ma skanu.
 - `Numer aktu`: np. `akt 14`. Zapis z „akt” i numerem sprawia, że fakt bez skanu trafia do „Aktów do zdobycia”.
 - `Ocena`: `potwierdza` (widać to wprost), `wskazuje` (pośrednio albo bez skanu), `przeczy` (dowód podaje co innego niż drzewo).
 - `Co podaje dowód`: jedno zdanie.
 
 Na przypisach opierają się zakładki Źródła i Braki.
+
+### Folder historie: dłuższa opowieść o osobie
+
+Plik `historie/O-0017.md` pojawia się na karcie tej osoby jako „Historia”. Akapity oddziela pusta linia, a numer `ZDJ-0002` w tekście staje się linkiem do skanu. Pisz tylko to, co jest w tabelach i dokumentach, a relację rodziny nazwij relacją. W wersji bez osób żyjących historii nie ma.
 
 ### Pozostałe
 

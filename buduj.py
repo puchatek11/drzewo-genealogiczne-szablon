@@ -184,6 +184,11 @@ for r in T['osoby']:
         st=r['Status'], sb=r['Podstawa statusu'], src=ids(r['ID źródeł']), u=r['Uwagi'],
         **({'dd': r['Dopisano']} if re.fullmatch(r'\d\d\.\d\d\.\d{4}', r.get('Dopisano', '')) else {})))  # kolumna nieobowiązkowa
 OS = {o['id']: o for o in osoby}
+for p in sorted((TU / 'historie').glob('*.md')):  # dłuższa historia osoby, np. historie/O-0017.md; akapity oddziela pusta linia
+    if p.stem in OS:
+        OS[p.stem]['hi'] = [' '.join(a.split()) for a in re.split(r'\n\s*\n', p.read_text(encoding='utf-8-sig')) if a.strip()]
+    else:
+        uwagi.append(f'historie/{p.name}: nazwa pliku to ID osoby z osoby.csv, np. O-0001.md')
 if not osoby and not bledy:
     bledy.append('osoby.csv jest puste: dodaj przynajmniej jedną osobę')
 START = UST.get('osoba_startowa') or (osoby[0]['id'] if osoby else '')
@@ -334,12 +339,12 @@ pelne = dict(stan=date.today().strftime('%d.%m.%Y'), start=START, linie=LINIE, m
 
 
 def bez_zyjacych(p):
-    """Osoby żyjące (także te, o których nic nie wiadomo) zostają w drzewie bez nazwiska i danych. Uwagi, sprawy i wnioski znikają.
+    """Osoby żyjące (także te, o których nic nie wiadomo) zostają w drzewie bez nazwiska i danych. Uwagi, historie, sprawy i wnioski znikają.
     Tytuł źródła zostaje tylko przy źródłach z linkiem, bo „Rozmowa z babcią Zofią” też zdradza osobę żyjącą."""
     zyje = {o['id'] for o in p['osoby'] if o['a'] not in ('nie', 'prawdopodobnie nie')}
     zz = {z['id'] for z in p['zwiazki'] if {z['h'], z['w']} & zyje}
     os2 = [dict(id=o['id'], n='Osoba żyjąca', s='', f=o['f'], mo=o['mo'], l=o['l'], a='tak', x=1) if o['id'] in zyje
-           else {k: v for k, v in o.items() if k not in ('u', 'src', 'sb', 'k')} for o in p['osoby']]
+           else {k: v for k, v in o.items() if k not in ('u', 'src', 'sb', 'k', 'hi')} for o in p['osoby']]
     zw2 = [dict(z, d='', p='', u='') if z['id'] in zz else dict(z, u='') for z in p['zwiazki']]
     pr2 = [e for e in p['przypisy'] if e['k'] not in zyje | zz]
     uz = {e['d'] for e in pr2}
