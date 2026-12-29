@@ -30,4 +30,4 @@ Najpierw przeczytaj w `INSTRUKCJA_DLA_AI.md` części „Zasady” i „Standard
 
 Zapisz w `poczekalnia/czytacz_<znacznik>.md` (znacznik jest w zleceniu): plik skanu, pełną sygnaturę i tłumaczenie całego aktu, a imiona, nazwiska i miejsca tak, jak stoją w oryginale.
 
-W odpowiedzi, do 150 słów: nazwa tego pliku, odpowiedź na pytanie, słowa niepewne z możliwymi wersjami i to, co nie zgadza się z drzewem.
+W odpowiedzi, do 150 słów: nazwa tego pliku, stan (**gotowe**, **zablokowane**, gdy skanu nie da się otworzyć, albo **wyczerpane**, gdy zabrakło kroków), odpowiedź na pytanie, słowa niepewne z możliwymi wersjami i to, co nie zgadza się z drzewem.

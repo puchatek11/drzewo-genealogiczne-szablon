@@ -25,6 +25,8 @@ Wybierasz sprawy, zlecasz je agentom, sprawdzasz wyniki i przygotowujesz wpisy. 
 
 - Najwyżej 3 agentów naraz. Tej samej sprawy nie dawaj dwóm.
 - Zlecenie to: znacznik (inna litera dla każdego: a, b, c…), ID osób, jedno pytanie, co już wiadomo i czego nie powtarzać.
+- Agent podaje stan każdej sprawy. „Gotowe” sprawdź. „Zablokowane” odłóż do listy dla właściciela. „Wyczerpane” dokończ węższym pytaniem, najwyżej raz. Tylko „gotowe” może mieć wynik „brak”.
+- Hook (`.claude/hooks/pilnuj_agentow.py`) przypomina agentom o raporcie przed limitem kroków i nie pozwala im zmieniać tabel.
 - Pytaj bez podpowiedzi: „kto był ojcem Jakuba”, a nie „znajdź Wojciecha”.
 
 ## 3. Sprawdzenie

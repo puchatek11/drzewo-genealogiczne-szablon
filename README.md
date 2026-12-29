@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.6-a8ccf0" alt="wersja 1.6">
+  <img src="https://img.shields.io/badge/wersja-1.7-a8ccf0" alt="wersja 1.7">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
   <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
   <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
@@ -86,6 +86,8 @@ W folderze `.claude` jest też zespół agentów do Claude Code:
 - **archiwa**, **prasa** i **wojenny** szukają, każdy w swoich źródłach,
 - **manager** rozdziela sprawy, sprawdza wyniki i pyta Cię o zgodę, zanim coś wpisze.
 
+W Claude Code tabel pilnuje dodatkowo mały program (`.claude/hooks`): agent ich nie zmieni, a przed końcem pracy dostaje przypomnienie o raporcie.
+
 Zacznij od samego krytyka:
 
 > Niech krytyk sprawdzi, czy mój pradziadek na pewno jest synem osób, które mam w drzewie.
@@ -109,7 +111,7 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 | `miniatury` | zmniejszone skany dla strony, robi je `buduj.py` |
 | `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
 | `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
-| `.claude` | role agentów; na Macu ten folder jest ukryty |
+| `.claude` | role agentów i program, który ich pilnuje; na Macu ten folder jest ukryty |
 | `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodzin |
 | `dane` | tabele: osoby, związki, dokumenty, miejsca, źródła i inne |
 | `historie` | dłuższe opowieści o osobach, po jednym pliku na osobę |

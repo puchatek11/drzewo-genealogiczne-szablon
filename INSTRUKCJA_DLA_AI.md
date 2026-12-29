@@ -233,7 +233,8 @@ W folderze `.claude` są gotowe role. W Claude Code działają od razu, w innym 
 | `wojenny` | szuka losów z lat 1914–1945 |
 | `manager` (umiejętność, `/manager`) | rozdziela sprawy, sprawdza wyniki i jako jedyny zmienia tabele |
 
-- Agenci niczego nie wpisują do tabel. Znaleziska zostawiają w folderze `poczekalnia`, a wpisy powstają po zgodzie właściciela.
+- Agenci niczego nie wpisują do tabel. Znaleziska zostawiają w folderze `poczekalnia`, a wpisy powstają po zgodzie właściciela. W Claude Code pilnuje tego też mały program, `.claude/hooks/pilnuj_agentow.py`.
+- Sprawa kończy się stanem „gotowe”, „zablokowane” albo „wyczerpane”. Przy dwóch ostatnich do dziennika trafia `nie sprawdzono`, a nie `brak`.
 - Cały zespół zużywa dużo limitu. Zapytaj właściciela, zanim go uruchomisz. Do jednej sprawy zwykle wystarczy zwykła rozmowa i `krytyk` na koniec.
 
 ## Typowe zadania

@@ -2,6 +2,12 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.7 (29.12.2026)
+
+- **Agenci nie zmienią tabel.** W Claude Code pilnuje tego program `.claude/hooks/pilnuj_agentow.py`, a nie samo zdanie w instrukcji. Główna rozmowa działa jak dotąd.
+- **Przypomnienie o raporcie** na 10 i 3 kroki przed limitem, żeby wyniki agenta nie przepadały.
+- **Stan każdej sprawy:** gotowe, zablokowane albo wyczerpane. Dzięki temu „nie udało się sprawdzić” nie trafia do dziennika jako „brak”.
+
 ## 1.6 (29.12.2026)
 
 - **Ikonki przy osobach:** wojsko, odznaczenia, okupacja, zawód, bliźnięta, dożyli 90 lat i inne. Strona dobiera je sama z przypisów i dat, a w Ustawieniach można je wyłączyć.
@@ -62,5 +68,5 @@ Nowe nazwy faktów są w `INSTRUKCJA_DLA_AI.md`.
 ## Jak przejść na nowszą wersję
 
 1. Zrób kopię całego folderu ze swoim drzewem.
-2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, folder `silnik` i `INSTRUKCJA_DLA_AI.md`. Tabele, historie, skany i zdjęcia zostają Twoje.
+2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, foldery `silnik` i `.claude` oraz `INSTRUKCJA_DLA_AI.md`. Tabele, historie, skany i zdjęcia zostają Twoje.
 3. Uruchom `python buduj.py`.

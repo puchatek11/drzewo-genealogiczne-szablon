@@ -45,6 +45,7 @@ Zapisuj na bieżąco w `poczekalnia/wojenny_<znacznik>.md` (znacznik jest w zlec
 W odpowiedzi, do 150 słów:
 
 - nazwa tego pliku,
+- przy każdej sprawie stan: **gotowe**, **zablokowane** (logowanie, CAPTCHA, awaria) albo **wyczerpane** (zabrakło kroków). Przy dwóch ostatnich wynik w dzienniku to `nie sprawdzono`, nie `brak`,
 - na każdą sprawę jedno, dwa zdania: wynik, czy to na pewno ta osoba, co nie zgadza się z drzewem,
 - **przeciw:** co przeczy wynikowi, ilu było imienników i czego nie sprawdzono (to pole jest obowiązkowe),
 - nowe osoby, których nie ma w drzewie, i czego nie dało się pobrać, z linkiem.
