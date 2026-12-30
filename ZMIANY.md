@@ -8,6 +8,7 @@ Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na no
 - **Wachlarz:** rozpiętość od 180° do pełnego koła, odstępy między rodzinami do wyłączenia, a przy wszystkich pokoleniach równiejsze pola. Napisy w dolnej połowie nie stoją do góry nogami.
 - **Drzewo klasyczne:** rodzeństwo stoi według wieku, a mąż na lewo od żony. W pełnym widoku linię powiązania wyłącza przycisk albo Esc.
 - **Ikonki:** jedno pole w Ustawieniach ukrywa wszystkie.
+- **Nowy opis projektu**, także po angielsku (`README.en.md`).
 
 ## 1.7 (29.12.2026)
 

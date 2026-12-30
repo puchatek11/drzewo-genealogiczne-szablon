@@ -2,6 +2,8 @@
   <img src="podglad/baner.jpg" alt="Drzewo genealogiczne w przeglądarce: wachlarz pięciu pokoleń przodków" width="100%">
 </p>
 
+<p align="center"><b>Polski</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/wersja-1.8-a8ccf0" alt="wersja 1.8">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
@@ -13,11 +15,13 @@
   <b><a href="https://github.com/puchatek11/drzewo-genealogiczne-szablon/archive/refs/heads/main.zip">⬇ Pobierz szablon (ZIP)</a></b>
   &nbsp;·&nbsp; <a href="#jak-zrobić-z-tego-swoje-drzewo">Jak zacząć</a>
   &nbsp;·&nbsp; <a href="#zobacz-jak-to-wygląda">Zrzuty ekranu</a>
+  &nbsp;·&nbsp; <a href="#jak-to-działa">Jak to działa</a>
   &nbsp;·&nbsp; <a href="ZMIANY.md">Co nowego</a>
 </p>
 
-Twoja rodzina na jednej stronie: drzewo, mapa wędrówek, oś czasu i skany aktów, a przy każdym fakcie jego źródło.
-Opowiadasz swojemu AI, co wiesz, ono wypełnia tabele, a strona buduje się z nich sama. Wszystko zostaje na Twoim komputerze, a gotową stronę otwierasz bez internetu i bez instalowania czegokolwiek.
+**Drzewo genealogiczne, które robisz razem z AI, ale które nie wierzy AI na słowo.** Fakty mają źródła, wątpliwości są widoczne, a znaleziska agentów czekają na Twoją zgodę.
+
+Opowiadasz AI, co wiesz, i dajesz mu skany. Ono wypełnia tabele, a z nich powstaje strona: drzewo, mapa wędrówek, oś czasu i archiwum dokumentów. Pliki leżą na Twoim komputerze, a gotowa strona działa bez internetu.
 
 **Wypróbuj w minutę:** pobierz ZIP, rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich: 140 osób, 8 pokoleń, 25 miejscowości. Osoby, dokumenty i zdjęcia są zmyślone, potem zastąpisz je swoimi.
 
@@ -51,18 +55,67 @@ Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
 | **Archiwum** | **Statystyki** |
 | ![Skany i zdjęcia ułożone według epok](podglad/archiwum.jpg) | ![Ile osób z każdej rodziny żyło w danym roku](podglad/statystyki.jpg) |
 
+## Jak to działa
+
+AI pisze płynnie także wtedy, gdy się myli. Dlatego szablon to nie tylko strona, ale też instrukcja i zespół agentów, w którym jedni szukają, a inni sprawdzają.
+
+```mermaid
+flowchart LR
+    A["Agenci szukają<br>i czytają skany"] --> B["Poczekalnia"]
+    B --> C["Manager i krytyk<br>sprawdzają"]
+    C --> D{"Twoja zgoda"}
+    D -->|tak| E["Tabele CSV"]
+    D -->|nie| F["Trop na później"]
+    E --> G["Strona"]
+```
+
+| Typowy błąd AI | Co ma go złapać |
+|---|---|
+| Łączy prawdziwy akt z niewłaściwą osobą | **krytyk** próbuje obalić pokrewieństwo. Dostaje same dowody, bez uzasadnienia, i nie może niczego zmienić |
+| Czyta w akcie to, czego się spodziewa | przy ważnych aktach nowy **czytacz** robi drugi odczyt i nie zna pierwszego |
+| Zgaduje, gdy czegoś nie wie | puste pole zostaje puste, a wniosek jest na stronie oznaczony jako wniosek |
+| Szuka pod tezę | pyta „kto był ojcem Jakuba”, a nie „znajdź Wojciecha, ojca Jakuba” |
+| Pisze „nie ma”, choć nie sprawdził | **dziennik** odróżnia „brak” od „nie sprawdzono” i zapisuje też puste wyniki |
+| Sam zmienia dane | agenci piszą tylko do poczekalni. W Claude Code dodatkowo pilnuje tego mały program |
+
+Program pilnujący blokuje zwykły zapis do tabel, ale nie każdy możliwy sposób. To zabezpieczenie, nie gwarancja, więc ważne akty obejrzyj też sam.
+
+**Zespół do Claude Code** (folder `.claude`): `archiwa`, `prasa` i `wojenny` szukają, każdy w swoich źródłach, `czytacz` odczytuje i tłumaczy, `krytyk` podważa, a `manager` rozdziela sprawy i pyta Cię o zgodę.
+
+**Instrukcja dla AI** (`INSTRUKCJA_DLA_AI.md`) opiera się na Genealogical Proof Standard, pięciu warunkach dowiedzionego wniosku. Mówi, ile wart jest który dowód, gdzie szukać w Polsce i jak przenieść drzewo z GEDCOM. Możesz ją dać także innemu AI niż Claude.
+
+**Architektura** jest celowo prosta. Jedyną bazą są tabele CSV, które otworzysz w Excelu, a jeden skrypt robi z nich stronę. Możesz zmienić AI albo wygląd strony i nie stracić danych.
+
+## Na czym pracujemy i co to dało
+
+Szablon wyrósł z prawdziwego, prywatnego drzewa. Prowadzimy je w Claude Code na subskrypcji Max, głównie na Opusie 5.6. Szukanie w indeksach i prasie robi przeważnie tańszy Sonnet.
+
+| Od 22 do 30 grudnia 2026 | |
+|---|---|
+| Nowe tokeny | ok. 344 mln, w tym budowa strony i narzędzi |
+| Czas pracy AI | ok. 94 godziny na zegarze |
+| Osoby w drzewie | 493 → 1482 |
+| Pełne daty urodzenia | 188 → 613 |
+| Status osób | 578 potwierdzonych, 672 prawdopodobne, 232 niepotwierdzone |
+| Wpisy w dzienniku poszukiwań | 4930, z tego 1152 „znaleziono” i 1370 „brak” |
+
+Do zwykłego drzewa nie trzeba tyle. Zacznij od rozmowy i samego krytyka.
+
+**Celem nie zawsze jest szukanie w głąb.** Kolejne pokolenie wstecz bywa najdroższe i najmniej pewne. Często więcej daje:
+
+- **przejrzenie tego, co już masz.** U nas 42 metryki z własnego archiwum dały 132 nowe przypisy za ok. 250 tys. tokenów, a dwie porcje starej księgi sądowej kosztowały ok. 470 tys. i nie dały nic,
+- **szukanie wszerz:** rodzeństwo, świadkowie i chrzestni często prowadzą do brakującego aktu,
+- **historia jednego człowieka** zamiast dziesięciu nowych nazwisk.
+
 ## Co potrafi strona
 
-- **Drzewo na pięć sposobów:** wachlarz przodków, widok klasyczny, rzeka pokoleń, gwiazdozbiór wszystkich osób w 3D i lista.
-- **Pokrewieństwo względem dowolnej osoby:** dla Ciebie to dziadek, a dla Twojego ojca teść. Strona wylicza to sama.
-- **Czas:** paski życia, siatka życia (rok i wiek na jednym rysunku) i łańcuch żyć, czyli jak niewielu przodków dzieli Cię od dawnych czasów.
-- **Ikonki i „Wyróżnij”:** zawód, wojsko, okupacja, herb, bliźnięta i inne znaki przy osobach. Jednym wyborem podświetlisz na przykład wszystkich rzemieślników.
-- **Historia i PDF:** dłuższa opowieść na karcie osoby, a cała karta zapisuje się jako jedna strona A4.
-- **Telefon:** strona dopasowuje się do małego ekranu i dotyku.
+- **Drzewo:** wachlarz przodków, widok klasyczny, rzeka pokoleń, gwiazdozbiór 3D, lista i inne. Pokrewieństwo liczy się względem dowolnej osoby.
+- **Czas:** paski życia, siatka życia i łańcuch żyć, czyli jak niewielu przodków dzieli Cię od dawnych czasów.
+- **Mapa:** granice z każdej epoki, trasa życia każdej osoby i skany dawnych map Twoich okolic.
+- **Karta osoby:** źródła przy faktach, dłuższa historia, wojsko i odznaczenia, zapis do PDF.
 - **Archiwum:** metryki, prasa, nagrobki i portrety z odczytami i wyszukiwarką.
-- **Braki:** lista faktów, na które nie ma jeszcze dokumentu.
-- **Wnioski oddzielone od faktów:** gdy połączenie dwóch osób to Twój wniosek, a nie zapis w akcie, widać to na karcie.
-- **Duże drzewa:** miniatury skanów leżą w osobnych plikach, więc strona nie puchnie od setek dokumentów.
+- **Braki i sprzeczności:** czego jeszcze szukać i co się nie zgadza.
+- **Telefon i duże drzewa:** strona dopasowuje się do małego ekranu i nie puchnie od setek skanów.
 
 ## Jak zrobić z tego swoje drzewo
 
@@ -75,18 +128,7 @@ Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
 
 Dalej rozmawiasz normalnie: „babcia Zofia urodziła się w 1931 w Lublinie”, „dodaj ten skan aktu”, „co się nie zgadza?”.
 
-## Jak pilnować, żeby drzewo było prawdziwe
-
-Najłatwiej pomylić się nie w samym akcie, tylko w połączeniu: akt jest prawdziwy, ale mówi o kimś innym o tym samym nazwisku. Dlatego instrukcja dla AI opiera się na Genealogical Proof Standard, pięciu warunkach, które musi spełnić dowiedziony wniosek.
-
-W folderze `.claude` jest też zespół agentów do Claude Code:
-
-- **krytyk** próbuje obalić pokrewieństwo, zamiast je potwierdzać,
-- **czytacz** odczytuje i tłumaczy skany,
-- **archiwa**, **prasa** i **wojenny** szukają, każdy w swoich źródłach,
-- **manager** rozdziela sprawy, sprawdza wyniki i pyta Cię o zgodę, zanim coś wpisze.
-
-W Claude Code tabel pilnuje dodatkowo mały program (`.claude/hooks`): agent ich nie zmieni, a przed końcem pracy dostaje przypomnienie o raporcie.
+### Gdy chcesz użyć agentów
 
 Zacznij od samego krytyka:
 
@@ -132,14 +174,14 @@ python -m pip install pillow
 python buduj.py
 ```
 
-Na Macu wpisz `python3` zamiast `python`.
+Na Macu wpisz `python3` zamiast `python`. Dawne mapy pobiera osobne polecenie, `python dawne_mapy.py`.
 
 ## Prywatność
 
 `Drzewo.html` zawiera wszystkie dane, także osób żyjących. Nie wrzucaj go do internetu.
 Jeśli trzymasz swoje drzewo na GitHubie, ustaw repozytorium jako **prywatne**. Fork publicznego repozytorium jest zawsze publiczny, więc zamiast forka pobierz ZIP.
 Do wysłania rodzinie ustaw w `ustawienia.txt` `wersja_bez_zyjacych = tak`. Powstanie `Drzewo_bez_zyjacych.html`, jeden plik z miniaturami w środku, bez nazwisk i danych osób żyjących. Mimo to przejrzyj go przed wysłaniem.
-AI w chmurze widzi to, co mu dasz.
+AI w chmurze widzi to, co mu dasz, więc sam zdecyduj, czy pokazywać mu dane osób żyjących.
 
 ## Licencja
 
