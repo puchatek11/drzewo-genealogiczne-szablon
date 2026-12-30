@@ -60,7 +60,7 @@ Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
 AI pisze płynnie także wtedy, gdy się myli. Dlatego szablon to nie tylko strona, ale też instrukcja i zespół agentów, w którym jedni szukają, a inni sprawdzają.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Agenci szukają<br>i czytają skany"] --> B["Poczekalnia"]
     B --> C["Manager i krytyk<br>sprawdzają"]
     C --> D{"Twoja zgoda"}

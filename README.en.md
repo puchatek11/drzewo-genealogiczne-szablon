@@ -27,7 +27,7 @@ You tell the AI what you know and give it scans. It fills in the tables, and a s
 AI writes fluently even when it is wrong. So this template is more than a page: it comes with instructions and a team of agents in which some search and others check.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Agents search<br>and read scans"] --> B["Waiting room"]
     B --> C["Manager and critic<br>check"]
     C --> D{"Your approval"}
