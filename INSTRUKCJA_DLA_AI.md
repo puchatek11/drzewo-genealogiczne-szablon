@@ -135,6 +135,21 @@ Plik `historie/O-0017.md` pojawia się na karcie tej osoby jako „Historia”. 
 
 Puste tabele spraw, wniosków i kroniki są w porządku, ich zakładki wtedy znikają.
 
+## Dawne mapy
+
+Mapa na stronie może mieć styl „Dawna”: skany map z epoki, wybierane według roku na suwaku.
+
+```
+python dawne_mapy.py --ile       (ile plików, niczego nie pobiera)
+python dawne_mapy.py             (pobiera, potem uruchom buduj.py)
+```
+
+- Program bierze miejsca ze współrzędnymi z `dane/miejsca.csv` i pobiera tylko ich okolice, do folderu `mapy`. Jedno miejsce to ok. 35 plików i 12 MB, więc przy wielu najpierw podaj właścicielowi liczbę plików. Uruchomiony ponownie dociąga tylko to, czego brakuje.
+- Skąd są: [„Mapy z przeszłości”](https://atlasfontium.pl/mapy-z-przeszloscia/), Instytut Historii PAN. Mapa Gilly’ego (ok. 1800), Topograficzna Karta Królestwa Polskiego (ok. 1840), mapy niemieckie i rosyjskie (ok. 1900), WIG (1918–1939 i 1947–1952).
+- Licencja CC BY-NC 4.0: użytek niekomercyjny, z podaniem źródła. Podpis na mapie zostaw.
+- Zasięg to 14–24,4°E i 49–55°N. Dla miejsc dalej i dla dokładniejszych map szukaj ręcznie: [archiwum map WIG](http://maps.mapywig.org/), [spis map archiwalnych](http://igrek.amzp.pl/), [Geoportal](https://www.geoportal.gov.pl/). Przed użyciem sprawdź licencję.
+- Na mapach z ok. 1800 wsie bywają przesunięte nawet o kilometr. Mapa pokazuje okolicę, nie jest dowodem pokrewieństwa.
+
 ## Import z GEDCOM (MyHeritage i inne)
 
 Napisz do tego krótki skrypt, nie przepisuj ręcznie. Oryginalny plik `.ged` zostaw bez zmian.

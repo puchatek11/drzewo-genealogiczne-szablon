@@ -13,6 +13,8 @@ import base64, csv, hashlib, html, io, json, os, re, sys
 from datetime import date
 from pathlib import Path
 
+import dawne_mapy
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 TU = Path(__file__).resolve().parent
@@ -335,7 +337,8 @@ TYTUL = UST.get('tytul') or 'Drzewo rodzinne'
 pelne = dict(stan=date.today().strftime('%d.%m.%Y'), start=START, linie=LINIE, miejsce=UST.get('miejsce_rodzinne') or 'Rodzinne miejsce',
              osoby=osoby, zwiazki=zwiazki, dok=dok, sprawy=sprawy, wnioski=wnioski, miejsca=miejsca, zrodla=zrodla, przypisy=przypisy,
              kronika=[dict(r=r['Rok'], w=r['Wydarzenie'], k=r['Komentarz'], z=r['Źródło']) for r in T['kronika']], mfoto=mfoto,
-             mapa=json.loads((TU / 'silnik' / 'mapa.json').read_text(encoding='utf-8')))
+             mapa=json.loads((TU / 'silnik' / 'mapa.json').read_text(encoding='utf-8')),
+             dawne=[dict(m, p='mapy/') for m in dawne_mapy.spis()])  # skany dawnych map; pobiera je dawne_mapy.py
 
 
 def bez_zyjacych(p):
@@ -350,7 +353,7 @@ def bez_zyjacych(p):
     uz = {e['d'] for e in pr2}
     do2 = [dict({k: v for k, v in d.items() if k != 'pdf'}, od='', pl='', full=0) for d in p['dok'] if d['o'] and not set(d['o']) & zyje]
     zostaje = {x for o in os2 for x in (o.get('bp'), o.get('dp')) if x} | {z['p'] for z in zw2 if z['p']}
-    return dict(p, osoby=os2, zwiazki=zw2, dok=[wklej(d) for d in do2], przypisy=[e for e in pr2 if e['d'] == 'AKT' or e['d'] in zrodla or e['d'] in {d['id'] for d in do2}],
+    return dict(p, dawne=[], osoby=os2, zwiazki=zw2, dok=[wklej(d) for d in do2], przypisy=[e for e in pr2 if e['d'] == 'AKT' or e['d'] in zrodla or e['d'] in {d['id'] for d in do2}],
                 sprawy=[], wnioski=[], zrodla={k: [v[0] if v[2] else 'Źródło opisane w pełnej wersji', '', ''] for k, v in p['zrodla'].items() if k in uz},
                 miejsca=[m for m in p['miejsca'] if m['n'] in zostaje], kronika=[dict(k, k='') for k in p['kronika']],
                 mfoto=[wklej(dict(g, pl='', full=0)) for g in p['mfoto']])

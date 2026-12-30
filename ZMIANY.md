@@ -2,6 +2,13 @@
 
 Od 1.1 numer wersji jest też znacznikiem (tag) na GitHubie. Jak przejść na nowszą wersję, mówi koniec tego pliku.
 
+## 1.8 (30.12.2026)
+
+- **Dawne mapy Twoich okolic.** Nowy program `dawne_mapy.py` pobiera skany map z lat od ok. 1800 do 1952 wokół miejscowości z `dane/miejsca.csv`. Na mapie pojawia się wtedy styl „Dawna”. Skąd są i na jakiej licencji, mówi `INSTRUKCJA_DLA_AI.md`.
+- **Wachlarz:** rozpiętość od 180° do pełnego koła, odstępy między rodzinami do wyłączenia, a przy wszystkich pokoleniach równiejsze pola. Napisy w dolnej połowie nie stoją do góry nogami.
+- **Drzewo klasyczne:** rodzeństwo stoi według wieku, a mąż na lewo od żony. W pełnym widoku linię powiązania wyłącza przycisk albo Esc.
+- **Ikonki:** jedno pole w Ustawieniach ukrywa wszystkie.
+
 ## 1.7 (29.12.2026)
 
 - **Agenci nie zmienią tabel.** W Claude Code pilnuje tego program `.claude/hooks/pilnuj_agentow.py`, a nie samo zdanie w instrukcji. Główna rozmowa działa jak dotąd.
@@ -68,5 +75,5 @@ Nowe nazwy faktów są w `INSTRUKCJA_DLA_AI.md`.
 ## Jak przejść na nowszą wersję
 
 1. Zrób kopię całego folderu ze swoim drzewem.
-2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py`, foldery `silnik` i `.claude` oraz `INSTRUKCJA_DLA_AI.md`. Tabele, historie, skany i zdjęcia zostają Twoje.
+2. Pobierz nową wersję i skopiuj z niej do swojego folderu `buduj.py` i `dawne_mapy.py`, foldery `silnik` i `.claude` oraz `INSTRUKCJA_DLA_AI.md`. Tabele, historie, skany i zdjęcia zostają Twoje.
 3. Uruchom `python buduj.py`.

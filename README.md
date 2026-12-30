@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.7-a8ccf0" alt="wersja 1.7">
+  <img src="https://img.shields.io/badge/wersja-1.8-a8ccf0" alt="wersja 1.8">
   <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
   <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
   <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
@@ -27,7 +27,7 @@ Opowiadasz swojemu AI, co wiesz, ono wypełnia tabele, a strona buduje się z ni
 
 ![Mapa z granicami od 1800 do 2020 roku i miejscami rodziny](podglad/mapa.gif)
 
-Wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z zaborami i okupacją. Trzy style: polityczny, fizyczny i sztabowy.
+Wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z zaborami i okupacją. Trzy style: polityczny, fizyczny i sztabowy. Czwarty, „Dawna”, to skany map z epoki, które pobierzesz dla swoich okolic.
 
 ### Rzeka pokoleń
 
@@ -118,6 +118,7 @@ Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
 | `skany`, `zdjecia` | oryginały; strona otwiera je po kliknięciu miniatury |
 | `wnioski` | pisma do archiwów i urzędów |
 | `buduj.py` | robi stronę z tabel |
+| `dawne_mapy.py` | pobiera skany dawnych map okolic, w których żyła rodzina (nieobowiązkowe) |
 | `silnik` | wygląd strony i mapa z dawnymi granicami |
 | `podglad` | obrazki do tego pliku, można skasować |
 | `ZMIANY.md` | co doszło w kolejnych wersjach i jak przejść na nowszą |
@@ -144,4 +145,5 @@ AI w chmurze widzi to, co mu dasz.
 
 Szablon jest na licencji MIT (plik `LICENSE`): możesz go używać, przerabiać i przekazywać dalej.
 Wyjątkami są mapa i czcionka. Dane mapy (`silnik/mapa.json`): © OpenStreetMap (licencja ODbL), OpenHistoricalMap, Natural Earth (domena publiczna) i rzeźba terenu z Mapzen Terrain Tiles. Zostaw ten podpis na mapie.
+Skany pobierane przez `dawne_mapy.py` są z serwisu „Mapy z przeszłości” (Instytut Historii PAN), na licencji CC BY-NC 4.0, czyli tylko do użytku niekomercyjnego.
 Czcionka Hanken Grotesk, wbudowana w stronę, jest na licencji SIL Open Font License 1.1 (plik `silnik/OFL.txt`).
