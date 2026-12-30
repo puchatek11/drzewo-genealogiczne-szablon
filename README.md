@@ -1,191 +1,122 @@
 <p align="center">
-  <img src="podglad/baner.jpg" alt="Drzewo genealogiczne w przeglądarce: wachlarz pięciu pokoleń przodków" width="100%">
+  <img src="podglad/en/baner.jpg" alt="A family tree in the browser: a fan chart of five generations of ancestors" width="100%">
 </p>
 
-<p align="center"><b>Polski</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.pl.md">Polski</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/wersja-1.8-a8ccf0" alt="wersja 1.8">
-  <img src="https://img.shields.io/badge/licencja-MIT-2f8f74" alt="licencja MIT">
-  <img src="https://img.shields.io/badge/dzia%C5%82a-bez_internetu-d9a05b" alt="działa bez internetu">
-  <img src="https://img.shields.io/badge/robisz_je-razem_z_AI-c0504d" alt="robisz je razem z AI">
+  <img src="https://img.shields.io/badge/version-1.9-a8ccf0" alt="version 1.9">
+  <img src="https://img.shields.io/badge/licence-MIT-2f8f74" alt="MIT licence">
+  <img src="https://img.shields.io/badge/works-offline-d9a05b" alt="works offline">
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/puchatek11/drzewo-genealogiczne-szablon/archive/refs/heads/main.zip">⬇ Pobierz szablon (ZIP)</a></b>
-  &nbsp;·&nbsp; <a href="#jak-zrobić-z-tego-swoje-drzewo">Jak zacząć</a>
-  &nbsp;·&nbsp; <a href="#zobacz-jak-to-wygląda">Zrzuty ekranu</a>
-  &nbsp;·&nbsp; <a href="#jak-to-działa">Jak to działa</a>
-  &nbsp;·&nbsp; <a href="ZMIANY.md">Co nowego</a>
+  <b><a href="https://puchatek11.github.io/drzewo-genealogiczne-szablon/Drzewo.html?lang=en">▶ Live demo</a></b>
+  &nbsp;·&nbsp; <b><a href="https://github.com/puchatek11/drzewo-genealogiczne-szablon/archive/refs/heads/main.zip">⬇ Download the template (ZIP)</a></b>
 </p>
 
-**Drzewo genealogiczne, które robisz razem z AI, ale które nie wierzy AI na słowo.** Fakty mają źródła, wątpliwości są widoczne, a znaleziska agentów czekają na Twoją zgodę.
+**A family tree you build together with AI, without taking the AI at its word.** Facts have sources, doubts stay visible, and whatever the agents find waits for your approval.
 
-Opowiadasz AI, co wiesz, i dajesz mu skany. Ono wypełnia tabele, a z nich powstaje strona: drzewo, mapa wędrówek, oś czasu i archiwum dokumentów. Pliki leżą na Twoim komputerze, a gotowa strona działa bez internetu.
+> **Language:** the page works in English and Polish. The sample family's notes and records, the table headers and the AI instructions are in Polish, and the source list covers mostly Poland. You can talk to your AI in English.
 
-**Wypróbuj w minutę:** pobierz ZIP, rozpakuj i otwórz `Drzewo.html`. Zobaczysz przykładową rodzinę Brzozowskich: 140 osób, 8 pokoleń, 25 miejscowości. Osoby, dokumenty i zdjęcia są zmyślone, potem zastąpisz je swoimi.
+You tell the AI what you know and give it scans. It fills in the tables, and a script turns them into a single page: a tree, a migration map, a timeline and a document archive. The files stay on your computer and the finished page works offline.
 
-## Zobacz, jak to wygląda
+**Try it now:** [open the demo in your browser](https://puchatek11.github.io/drzewo-genealogiczne-szablon/Drzewo.html?lang=en), or download the ZIP, unpack it, open `Drzewo.html` and choose English in Settings (⚙). You will see the Brzozowski family: 140 people, 8 generations, 25 places. All of them are fictional.
 
-### Mapa, na której zmieniają się granice
+## What it looks like
 
-![Mapa z granicami od 1800 do 2020 roku i miejscami rodziny](podglad/mapa.gif)
+### A map where the borders change
 
-Wędrówki rodziny na tle granic z każdej epoki od 1770 roku, z zaborami i okupacją. Trzy style: polityczny, fizyczny i sztabowy. Czwarty, „Dawna”, to skany map z epoki, które pobierzesz dla swoich okolic.
+![Map with borders from 1800 to 2020 and the family's places](podglad/en/mapa.gif)
 
-### Rzeka pokoleń
+The family's journeys against the borders of each period since 1770, including the partitions of Poland and the occupation. Three styles: political, physical and military. A fourth one shows scans of period maps, which you download for your own area. The map covers Central Europe; places further away go on an "off the map" list.
 
-![Życie każdego przodka jako wstęga na osi czasu](podglad/rzeka.jpg)
+### River of generations
 
-Kto żył w tym samym czasie i ile miał wtedy lat.
+![Each ancestor's life as a ribbon on a timeline](podglad/en/rzeka.jpg)
 
-### Skany z odczytem
+Who was alive at the same time, and how old they were.
 
-![Skan aktu ślubu z zaznaczonym wpisem i odczytem obok](podglad/skan.jpg)
+### Scans with transcriptions
 
-Zaznaczony wpis, odczyt obok i osoby, których dotyczy.
+![A marriage record with the entry highlighted and its reading alongside](podglad/en/skan.jpg)
 
-### I jeszcze
+The highlighted entry, its transcription, and what the record says next to what the tree says.
 
-| Gwiazdozbiór 3D | Widok klasyczny |
+### And more
+
+| 3D constellation | Classic view |
 |---|---|
-| ![Wszystkie osoby jako gwiazdy, im niżej, tym dawniej urodzone](podglad/gwiazdozbior.jpg) | ![Klasyczne drzewo z portretami](podglad/klasyczne.jpg) |
-| **Kronika rodziny** | **Karta osoby** |
-| ![Dokumenty ułożone rok po roku](podglad/kronika.jpg) | ![Rodzina, oś życia i źródła jednej osoby](podglad/osoba.jpg) |
-| **Archiwum** | **Statystyki** |
-| ![Skany i zdjęcia ułożone według epok](podglad/archiwum.jpg) | ![Ile osób z każdej rodziny żyło w danym roku](podglad/statystyki.jpg) |
+| ![Everyone as a star: the lower, the earlier born](podglad/en/gwiazdozbior.jpg) | ![A classic tree with portraits](podglad/en/klasyczne.jpg) |
+| **Family chronicle** | **Person card** |
+| ![Documents arranged year by year](podglad/en/kronika.jpg) | ![One person's family, life timeline and sources](podglad/en/osoba.jpg) |
+| **Archive** | **Statistics** |
+| ![Scans and photos arranged by period](podglad/en/archiwum.jpg) | ![How many people of each family were alive in a given year](podglad/en/statystyki.jpg) |
 
-## Jak to działa
+## How it works
 
-AI pisze płynnie także wtedy, gdy się myli. Dlatego szablon to nie tylko strona, ale też instrukcja i zespół agentów, w którym jedni szukają, a inni sprawdzają.
+AI writes fluently even when it is wrong. So this template is more than a page: it comes with instructions and a team of agents in which some search and others check.
 
 ```mermaid
 flowchart TB
-    A["Agenci szukają<br>i czytają skany"] --> B["Poczekalnia"]
-    B --> C["Manager i krytyk<br>sprawdzają"]
-    C --> D{"Twoja zgoda"}
-    D -->|tak| E["Tabele CSV"]
-    D -->|nie| F["Trop na później"]
-    E --> G["Strona"]
+    A["Agents search<br>and read scans"] --> B["Waiting room"]
+    B --> C["Manager and critic<br>check"]
+    C --> D{"Your approval"}
+    D -->|yes| E["CSV tables"]
+    D -->|no| F["Lead for later"]
+    E --> G["Page"]
 ```
 
-| Typowy błąd AI | Co ma go złapać |
+| Typical AI mistake | What is there to catch it |
 |---|---|
-| Łączy prawdziwy akt z niewłaściwą osobą | **krytyk** próbuje obalić pokrewieństwo. Dostaje same dowody, bez uzasadnienia, i nie może niczego zmienić |
-| Czyta w akcie to, czego się spodziewa | przy ważnych aktach nowy **czytacz** robi drugi odczyt i nie zna pierwszego |
-| Zgaduje, gdy czegoś nie wie | puste pole zostaje puste, a wniosek jest na stronie oznaczony jako wniosek |
-| Szuka pod tezę | pyta „kto był ojcem Jakuba”, a nie „znajdź Wojciecha, ojca Jakuba” |
-| Pisze „nie ma”, choć nie sprawdził | **dziennik** odróżnia „brak” od „nie sprawdzono” i zapisuje też puste wyniki |
-| Sam zmienia dane | agenci piszą tylko do poczekalni. W Claude Code dodatkowo pilnuje tego mały program |
+| Attaches a genuine record to the wrong person | the **critic** tries to disprove the relationship. It gets the evidence without our reasoning, and it cannot change anything |
+| Reads what it expects to see | for key records a fresh **reader** makes a second transcription without seeing the first |
+| Guesses when it does not know | empty fields stay empty, and conclusions are labelled as conclusions |
+| Searches to confirm a theory | it asks "who was Jakub's father?", not "find Wojciech, Jakub's father" |
+| Says "no record" without having checked | the **research log** separates "not found" from "not checked", and keeps empty results too |
+| Changes the data on its own | agents write only to a waiting room. In Claude Code a small hook also enforces this |
 
-Program pilnujący blokuje zwykły zapis do tabel, ale nie każdy możliwy sposób. To zabezpieczenie, nie gwarancja, więc ważne akty obejrzyj też sam.
+The hook blocks ordinary writes to the tables, not every possible route. It is a safeguard, not a guarantee, so look at the important records yourself.
 
-**Zespół do Claude Code** (folder `.claude`): `archiwa`, `prasa` i `wojenny` szukają, każdy w swoich źródłach, `czytacz` odczytuje i tłumaczy, `krytyk` podważa, a `manager` rozdziela sprawy i pyta Cię o zgodę.
+- **Agents** (`.claude`, for Claude Code): three searchers (archives, press, wartime sources), a reader, a critic, and a manager who assigns the work and asks for your approval.
+- **AI instructions** (`INSTRUKCJA_DLA_AI.md`): based on the Genealogical Proof Standard. They cover how much each kind of evidence is worth, where to search and how to import GEDCOM. They can be used with other AI tools too.
+- **Architecture:** plain CSV tables are the only database, and one script builds the page from them. You can switch AI or redesign the page without losing data.
 
-**Instrukcja dla AI** (`INSTRUKCJA_DLA_AI.md`) opiera się na Genealogical Proof Standard, pięciu warunkach dowiedzionego wniosku. Mówi, ile wart jest który dowód, gdzie szukać w Polsce i jak przenieść drzewo z GEDCOM. Możesz ją dać także innemu AI niż Claude.
+## What we run it on, and what came out
 
-**Architektura** jest celowo prosta. Jedyną bazą są tabele CSV, które otworzysz w Excelu, a jeden skrypt robi z nich stronę. Możesz zmienić AI albo wygląd strony i nie stracić danych.
+The template grew out of a real, private family tree. We work on it in Claude Code on a Max subscription, mostly with Opus 5.6. The cheaper Sonnet does most of the searching in indexes and newspapers.
 
-## Na czym pracujemy i co to dało
-
-Szablon wyrósł z prawdziwego, prywatnego drzewa. Prowadzimy je w Claude Code na subskrypcji Max, głównie na Opusie 5.6. Szukanie w indeksach i prasie robi przeważnie tańszy Sonnet.
-
-| Od 22 do 30 grudnia 2026 | |
+| 22 to 30 December 2026 | |
 |---|---|
-| Nowe tokeny | ok. 344 mln, w tym budowa strony i narzędzi |
-| Czas pracy AI | ok. 94 godziny na zegarze |
-| Osoby w drzewie | 493 → 1482 |
-| Pełne daty urodzenia | 188 → 613 |
-| Status osób | 578 potwierdzonych, 672 prawdopodobne, 232 niepotwierdzone |
-| Wpisy w dzienniku poszukiwań | 4930, z tego 1152 „znaleziono” i 1370 „brak” |
+| New tokens | about 344 million, including building the page and the tools |
+| AI working time | about 94 hours on the clock |
+| People in the tree | 493 → 1,482 |
+| Full birth dates | 188 → 613 |
+| Status of people | 578 confirmed, 672 probable, 232 unconfirmed |
+| Research log entries | 4,930, of which 1,152 "found" and 1,370 "not found" |
 
-Do zwykłego drzewa nie trzeba tyle. Zacznij od rozmowy i samego krytyka.
+An ordinary tree does not need that much. Start with a conversation and the critic.
 
-**Celem nie zawsze jest szukanie w głąb.** Kolejne pokolenie wstecz bywa najdroższe i najmniej pewne. Często więcej daje:
+**Going deeper is not always the goal.** One more generation back is often the most expensive and the least certain. These often give more:
 
-- **przejrzenie tego, co już masz.** U nas 42 metryki z własnego archiwum dały 132 nowe przypisy za ok. 250 tys. tokenów, a dwie porcje starej księgi sądowej kosztowały ok. 470 tys. i nie dały nic,
-- **szukanie wszerz:** rodzeństwo, świadkowie i chrzestni często prowadzą do brakującego aktu,
-- **historia jednego człowieka** zamiast dziesięciu nowych nazwisk.
+- **Reviewing what you already have.** For us, 42 records from our own archive gave 132 new citations for about 250,000 tokens, while two batches of an old court book cost about 470,000 and gave nothing.
+- **Going sideways:** siblings, witnesses and godparents often lead to the missing record.
+- **One person's story** instead of ten new names.
 
-## Co potrafi strona
+## Getting started
 
-- **Drzewo:** wachlarz przodków, widok klasyczny, rzeka pokoleń, gwiazdozbiór 3D, lista i inne. Pokrewieństwo liczy się względem dowolnej osoby.
-- **Czas:** paski życia, siatka życia i łańcuch żyć, czyli jak niewielu przodków dzieli Cię od dawnych czasów.
-- **Mapa:** granice z każdej epoki, trasa życia każdej osoby i skany dawnych map Twoich okolic.
-- **Karta osoby:** źródła przy faktach, dłuższa historia, wojsko i odznaczenia, zapis do PDF.
-- **Archiwum:** metryki, prasa, nagrobki i portrety z odczytami i wyszukiwarką.
-- **Braki i sprzeczności:** czego jeszcze szukać i co się nie zgadza.
-- **Telefon i duże drzewa:** strona dopasowuje się do małego ekranu i nie puchnie od setek skanów.
+1. Download and unpack the whole folder.
+2. Give it to your AI, ideally one that works on files on your computer, such as Claude Code.
+3. Paste this:
 
-## Jak zrobić z tego swoje drzewo
+> Read INSTRUKCJA_DLA_AI.md and turn this template into my family tree. Talk to me in English. Start by asking me questions. Do not make anything up: leave unknown things empty.
 
-1. Pobierz i rozpakuj cały folder.
-2. Jeśli masz drzewo w MyHeritage, wyeksportuj je (niżej). Jeśli nie, wystarczy to, co pamiętasz.
-3. Daj folder swojemu AI. Najwygodniej takiemu, które pracuje na plikach na Twoim komputerze, na przykład Claude Code. W zwykłym czacie wgraj cały ZIP.
-4. Wklej to polecenie:
+To build the page yourself you need [Python](https://www.python.org/downloads/): run `python -m pip install pillow` once, then `python buduj.py` after every change. `python dawne_mapy.py` downloads scans of old maps around your family's places (between 14–24.4°E and 49–55°N).
 
-> Przeczytaj INSTRUKCJA_DLA_AI.md i zrób z tego szablonu moje drzewo genealogiczne. Zacznij od pytań do mnie. Niczego nie zmyślaj: czego nie wiemy, zostaw puste.
+## Privacy
 
-Dalej rozmawiasz normalnie: „babcia Zofia urodziła się w 1931 w Lublinie”, „dodaj ten skan aktu”, „co się nie zgadza?”.
+`Drzewo.html` contains all the data, including living people, so do not put it online. If you keep your tree on GitHub, use a **private** repository, and download the ZIP instead of forking, because a fork of a public repository is always public. A cloud AI sees whatever you give it.
 
-### Gdy chcesz użyć agentów
+## Licence
 
-Zacznij od samego krytyka:
-
-> Niech krytyk sprawdzi, czy mój pradziadek na pewno jest synem osób, które mam w drzewie.
-
-Cały zespół uruchamia polecenie `/manager`. Zużywa dużo limitu, więc zostaw go na większe szukanie. W innym AI poproś, żeby przeczytało plik roli, na przykład `.claude/agents/krytyk.md`, i tak pracowało.
-
-## Eksport z MyHeritage
-
-1. Na stronie MyHeritage wejdź w **Drzewo → Zarządzaj drzewami → Eksport do GEDCOM** przy swoim drzewie.
-2. Zaznacz dołączenie zdjęć i rozpocznij eksport.
-3. Pobrany plik `.ged` (jeśli przyszedł w ZIP-ie, najpierw go rozpakuj) wrzuć do tego folderu i powiedz o nim swojemu AI. Ono przeniesie dane do tabel.
-
-W pliku `.ged` nie ma samych zdjęć, są tylko linki do nich. Ważne zdjęcia pobierz osobno i wrzuć do folderu `zdjecia`.
-Inne serwisy i programy też eksportują GEDCOM, dalej postępujesz tak samo.
-
-## Co jest w folderze
-
-| Plik lub folder | Do czego służy |
-|---|---|
-| `Drzewo.html` | gotowa strona; powstaje z tabel, więc nie poprawiaj jej ręcznie. Działa razem z tym folderem |
-| `miniatury` | zmniejszone skany dla strony, robi je `buduj.py` |
-| `INSTRUKCJA_DLA_AI.md` | opis tabel i zasady pracy dla AI |
-| `CLAUDE.md`, `AGENTS.md` | odsyłają AI do tej instrukcji |
-| `.claude` | role agentów i program, który ich pilnuje; na Macu ten folder jest ukryty |
-| `ustawienia.txt` | tytuł strony, osoba na środku, nazwy rodzin |
-| `dane` | tabele: osoby, związki, dokumenty, miejsca, źródła i inne |
-| `historie` | dłuższe opowieści o osobach, po jednym pliku na osobę |
-| `skany`, `zdjecia` | oryginały; strona otwiera je po kliknięciu miniatury |
-| `wnioski` | pisma do archiwów i urzędów |
-| `buduj.py` | robi stronę z tabel |
-| `dawne_mapy.py` | pobiera skany dawnych map okolic, w których żyła rodzina (nieobowiązkowe) |
-| `silnik` | wygląd strony i mapa z dawnymi granicami |
-| `podglad` | obrazki do tego pliku, można skasować |
-| `ZMIANY.md` | co doszło w kolejnych wersjach i jak przejść na nowszą |
-
-## Gdy chcesz zbudować stronę bez AI
-
-Potrzebny jest [Python](https://www.python.org/downloads/). Raz zainstaluj bibliotekę do zdjęć, a potem po każdej zmianie w tabelach uruchom drugie polecenie w tym folderze:
-
-```
-python -m pip install pillow
-python buduj.py
-```
-
-Na Macu wpisz `python3` zamiast `python`. Dawne mapy pobiera osobne polecenie, `python dawne_mapy.py`.
-
-## Prywatność
-
-`Drzewo.html` zawiera wszystkie dane, także osób żyjących. Nie wrzucaj go do internetu.
-Jeśli trzymasz swoje drzewo na GitHubie, ustaw repozytorium jako **prywatne**. Fork publicznego repozytorium jest zawsze publiczny, więc zamiast forka pobierz ZIP.
-Do wysłania rodzinie ustaw w `ustawienia.txt` `wersja_bez_zyjacych = tak`. Powstanie `Drzewo_bez_zyjacych.html`, jeden plik z miniaturami w środku, bez nazwisk i danych osób żyjących. Mimo to przejrzyj go przed wysłaniem.
-AI w chmurze widzi to, co mu dasz, więc sam zdecyduj, czy pokazywać mu dane osób żyjących.
-
-## Licencja
-
-Szablon jest na licencji MIT (plik `LICENSE`): możesz go używać, przerabiać i przekazywać dalej.
-Wyjątkami są mapa i czcionka. Dane mapy (`silnik/mapa.json`): © OpenStreetMap (licencja ODbL), OpenHistoricalMap, Natural Earth (domena publiczna) i rzeźba terenu z Mapzen Terrain Tiles. Zostaw ten podpis na mapie.
-Skany pobierane przez `dawne_mapy.py` są z serwisu „Mapy z przeszłości” (Instytut Historii PAN), na licencji CC BY-NC 4.0, czyli tylko do użytku niekomercyjnego.
-Czcionka Hanken Grotesk, wbudowana w stronę, jest na licencji SIL Open Font License 1.1 (plik `silnik/OFL.txt`).
+MIT, except the map and the font. Map data: © OpenStreetMap (ODbL), OpenHistoricalMap, Natural Earth and Mapzen Terrain Tiles. Font: Hanken Grotesk (SIL OFL 1.1). Old maps downloaded by `dawne_mapy.py` come from "Mapy z przeszłości", Institute of History, Polish Academy of Sciences, under CC BY-NC 4.0 (non-commercial use only).

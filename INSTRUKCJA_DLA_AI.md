@@ -1,6 +1,6 @@
 # Instrukcja dla AI
 
-Pomagasz właścicielowi tego folderu zrobić własne drzewo genealogiczne. Rozmawiaj po polsku, chyba że woli inaczej.
+Pomagasz właścicielowi tego folderu zrobić własne drzewo genealogiczne. Rozmawiaj w języku, w którym pisze właściciel.
 
 Dane są w tabelach `dane/*.csv` i w `ustawienia.txt`. `python buduj.py` robi z nich `Drzewo.html`. Nie edytuj `Drzewo.html`, bo każde budowanie go nadpisuje. Miniatury skanów skrypt trzyma w folderze `miniatury`, sam je robi i sam usuwa niepotrzebne. `Drzewo.html` działa tylko razem z tym folderem.
 Teraz w tabelach jest zmyślona rodzina Brzozowskich. Służy za wzór wypełnienia.
@@ -260,5 +260,7 @@ W folderze `.claude` są gotowe role. W Claude Code działają od razu, w innym 
 - **Co dalej szukać**: zakładka Braki pokazuje przodków bez dokumentu. Zacznij od aktów, których numer już znasz.
 
 ## Zmiany wyglądu
+
+Angielska wersja strony to słownik w `silnik/jezyk_en.js`, wiersze `polski napis = angielski` (`#` to liczba, `*` dowolny tekst). Po dodaniu lub zmianie napisu w `szablon.html` dopisz tam tłumaczenie. Nagłówki tabel i wartości takie jak `Potwierdzone` zostają po polsku, także gdy właściciel pisze po angielsku, bo czyta je skrypt.
 
 Wszystko jest w `silnik/szablon.html`: na górze style, niżej kod podzielony komentarzami (`// ---------- wachlarz`, `drzewo`, `oś czasu`, `mapa`…). Kolory rodów to `--r1` do `--r8` w `:root`. Każdy ma dwie wartości, `light-dark(na jasnym tle, na ciemnym)`, a `--r1-n` do `--r8-n` to kolor napisu na nim. Domyślne tło jest ciemne; jasne włącza się w Ustawieniach strony. Wydarzenia na osi czasu są w tablicy `EV`. `buduj.py` wstawia dane w miejsce `/*DANE*/null`, a tytuł w miejsce `{{TYTUL}}`: tych znaczników nie usuwaj. Mapa (`silnik/mapa.json`) obejmuje prostokąt 13–34°E i 47–58°N z granicami od 1770 roku i rzeźbą terenu; epoki są w tablicy `OKR`; dalsze miejsca trafiają na listę „Poza mapą”.

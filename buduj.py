@@ -360,6 +360,7 @@ def bez_zyjacych(p):
 
 
 szablon = (TU / 'silnik' / 'szablon.html').read_text(encoding='utf-8').replace('{{TYTUL}}', html.escape(TYTUL))
+szablon = szablon.replace('<!--JEZYK-->', '<script>' + (TU / 'silnik' / 'jezyk_en.js').read_text(encoding='utf-8') + '</script>')  # wybór języka w Ustawieniach
 wersje = [('Drzewo.html', pelne)]
 if UST.get('wersja_bez_zyjacych', '').lower() == 'tak':
     wersje.append(('Drzewo_bez_zyjacych.html', bez_zyjacych(pelne)))
